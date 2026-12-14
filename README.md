@@ -1,6 +1,6 @@
 # Projective modules and metabelian groups
 
-This repository formalizes proofs of the following three theorems in Lean 4.
+This repository formalizes proofs of the following theorems in Lean 4.
 
 ## 1. Projective modules over integral group rings
 
