@@ -18,24 +18,6 @@ theorem Module.Projective.free_of_isFreeGroup (F : Type*) [Group F] [IsFreeGroup
 
 ## 2. Nonfree retracts of free metabelian groups
 
-Let $G$ be a free metabelian group of infinite rank, so that
-$G \cong F(X)/F(X)''$ for some infinite set $X$, where $F(X)$ is the free
-group on $X$ and $F(X)''$ is its second derived subgroup. Then $G$ has a
-retract $H \leq G$ that is not free metabelian. The retraction is a
-homomorphism $r \colon G \to H$ satisfying $r(h) = h$ for every $h \in H$.
-
-```lean
-theorem exists_nonfree_metabelian_retract (X : Type u) [Infinite X]
-    (G : Type v) [Group G]
-    (e : G ≃* (FreeGroup X ⧸ derivedSeries (FreeGroup X) 2)) :
-    ∃ H : Subgroup G, IsMulCommutative (commutator H) ∧ ¬ IsFreeMetabelian H ∧
-      ∃ r : G →* H, ∀ h : H, r h.val = h
-```
-
-[Proof in `Theorems.lean`, line 32](Theorems.lean#L32)
-
-## 3. A projective metabelian group that is not free metabelian
-
 There exists a projective object $G$ in the category of metabelian groups
 such that $G \not\cong F(Y)/F(Y)''$ for every set $Y$. Projectivity means
 that for every epimorphism $p \colon E \to B$ and every morphism
