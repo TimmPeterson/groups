@@ -16,7 +16,7 @@ theorem Module.Projective.free_of_isFreeGroup (F : Type*) [Group F] [IsFreeGroup
 
 [Proof in `Theorems.lean`, line 13](Theorems.lean#L13)
 
-## 2. Nonfree retracts of free metabelian groups
+## 2. Non-free projective metabelian group
 
 There exists a non-free projective metabelian group $G$ (in the category of metabelian groups).
 
