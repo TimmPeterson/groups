@@ -27,4 +27,4 @@ theorem exists_projective_nonfree_metabelian :
 
 [Proof in `Theorems.lean`, line 58](Theorems.lean#L58)
 
-All PDF files are in the [`papers/`](papers/) directory.
+All unformal proof papers are in the [`papers/`](papers/) directory.
