@@ -1,0 +1,285 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compile twice with XeLaTeX. The fonts are from New Computer Modern.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=24mm,bottom=26mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{NewCM10-Regular.otf}[
+  IgnoreFontspecFile,
+  BoldFont=NewCM10-Bold.otf,
+  ItalicFont=NewCM10-Italic.otf,
+  BoldItalicFont=NewCM10-BoldItalic.otf]
+\setmathfont{NewCMMath-Regular.otf}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Infinitely generated projective modules over the integral group ring of a free group},
+  pdfsubject={Freeness of projective modules of arbitrary infinite rank},
+  pdflang={en}}
+\newtheorem*{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Fp}{\mathbb F_p}
+\setlength{\parindent}{1.4em}
+\setlength{\emergencystretch}{1.2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Infinitely generated projective modules over the\\[2pt]
+  integral group ring of a free group\par}
+\end{center}
+\medskip
+
+\begin{theorem}
+Let $F$ be any free group and put $R=\Z[F]$.
+Every projective $R$-module $P$ that is not finitely generated is free.
+More precisely, if $\kappa$ is the least cardinality of a generating set
+of such a module $P$, then $P\cong R^{(\kappa)}$.
+\end{theorem}
+
+We shall find a free direct summand of $P$ of rank $\kappa$.
+The key is to construct a linear functional taking the value $1$ on $P$
+while avoiding a prescribed set of coordinates. We first do this over
+a field and then pass from $\Q$ to $\Z$ one prime at a time.
+
+We use right modules. The involution $g\mapsto g^{-1}$ gives the left
+module case.
+
+\begin{lemma}[Cohn--Lewin, see {\cite[Theorem~1]{Lewin}}]\label{field}
+Let $k$ be a field. Every submodule of a free $k[F]$-module is free.
+\end{lemma}
+
+\begin{proof}
+Following Hog-Angeloni~\cite{Hog}, use the Cayley tree with unit edges
+$g\to xg$ for $g\in F$ and $x$ in a free basis of $F$. This is a tree
+by uniqueness of reduced words. Right translations act by isometries.
+They preserve edge orientations and act freely on vertices, so only
+the identity fixes a point, even in the interior of an edge.
+
+Let $N\subseteq k[F]^{(I)}$ be a submodule. The support of
+$v=\sum_{g\in F}a_g g\in N$, with $a_g\in k^{(I)}$, is the finite set
+of vertices $g$ with $a_g\ne0$. For $v\ne0$, choose two points in its
+support at maximum distance $2r_v$ apart, with midpoint $c_v$. From
+any point of the tree the path to at least one endpoint passes through
+$c_v$. Thus the support lies in the closed ball $B(c_v,r_v)$, since a
+point outside it would be more than $2r_v$ from one endpoint.
+
+Well-order the nonzero elements of $N$ by nondecreasing support
+diameter, breaking ties by any well-order. Retain each vector that
+lies outside the $k[F]$-span of all its predecessors. The retained vectors
+generate $N$ by transfinite induction. We prove that they are independent.
+
+Suppose otherwise. Expanding the coefficients of a nontrivial relation
+among the retained vectors gives a finite sum $\sum_{v,g} b_{v,g}\,vg=0$
+with distinct pairs $(v,g)$ and $0\ne b_{v,g}\in k$. Each term is supported
+in the translated ball $B(c_vg,r_v)$. With $o$ the identity vertex, put
+\[
+ D=\max_{v,g}\bigl(d(o,c_vg)+r_v\bigr).
+\]
+Among the terms attaining this maximum, choose one for which $v$ is
+last in our order. Write $B(c,r)$ for its ball and let
+$C=\{z\in B(c,r)\mid d(o,z)=D\}$. By the midpoint observation above,
+$C$ contains at least one endpoint of a diameter of the chosen support.
+
+Let $w$ be the sum of all terms whose balls meet $C$. We claim that
+each such ball $B(c',r')$ lies in $B(c,r)$. Take $z\in B(c',r')\cap C$.
+Then
+\[
+ D=d(o,z)\le d(o,c')+d(c',z)\le d(o,c')+r'\le D.
+\]
+Thus $c$ and $c'$ lie on the path from $o$ to $z$, at distances $r$
+and $r'$ from $z$. Both terms attain the maximum, so $r'\le r$ by
+our choice of $v$. Hence $d(c,c')=r-r'$, which proves the inclusion.
+No other translate of $v$ occurs in $w$, for equal radii force equal
+centers and the action on the tree is free.
+
+The sum $w$ is supported in $B(c,r)$ and vanishes on $C$, since there
+it agrees with the full relation. Thus $w=0$ or its support has
+diameter less than $2r$. Indeed, every segment of length $2r$ in this
+ball has midpoint $c$, so at least one endpoint belongs to $C$.
+
+Now multiply the expression for $w$ on the right by $g^{-1}$ and solve
+for $v$. Every other term comes from an earlier vector, and $wg^{-1}$,
+if nonzero, is itself earlier because its support has smaller diameter.
+This contradicts the rule by which we retained $v$.
+\end{proof}
+
+Return to the projective $R$-module $P$ of the theorem. Identify
+$\kappa$ with its initial ordinal. A generating set of cardinality
+$\kappa$ gives a surjection
+\[
+  M=\bigoplus_{i<\kappa} e_iR\longrightarrow P.
+\]
+It splits by projectivity. Identify $P$ with a direct summand of $M$
+and let $E\colon M\to M$ be the corresponding projection.
+From now on, the support of a vector is the set of indices of its
+nonzero coordinates in the basis $(e_i)_{i<\kappa}$.
+
+We will use the following elementary fact about the infinite cardinal
+$\kappa$. A union of fewer than $\kappa$ finite sets has size less
+than $\kappa$. Indeed, a finite union is finite, and a union of
+$\lambda$ finite sets has size at most $\lambda$ if $\lambda$ is infinite.
+
+For $k=\Q$ or $k=\Fp$, with $p$ any prime, write
+\[
+ M_k=M\otimes_{\Z} k,\qquad P_k=P\otimes_{\Z} k,\qquad E_k=E\otimes 1.
+\]
+Since tensoring preserves direct sums, $P_k$ is the image of the
+projection $E_k$ on $M_k$.
+
+\begin{lemma}\label{rank}
+The $k[F]$-module $P_k$ is free and requires exactly $\kappa$ generators.
+\end{lemma}
+
+\begin{proof}
+Freeness follows from Lemma~\ref{field}. The vectors $E_k(e_i)$ generate
+$P_k$. Suppose that fewer than $\kappa$ generators suffice. We will show
+that $P$ is supported on fewer than $\kappa$ coordinates.
+
+Over $\Q$, take the union $J$ of the supports of these generators.
+Every element of $P_{\Q}$ vanishes outside $J$, and the same holds
+for $P$ since $M$ embeds in $M_{\Q}$.
+
+Over $\Fp$, lift the chosen generators of $P_{\Fp}=P/pP$ to $P$.
+Let $J$ be the union of the supports of these lifts and $L$ the
+$R$-submodule of $P$ generated by the lifts.
+Since $P=L+pP$, iteration gives
+\[
+ P=L+p(L+pP)=L+p^2P=\cdots=L+p^nP\qquad(n\ge1).
+\]
+Outside $J$, every coordinate of every element of $P$ therefore belongs
+to $\bigcap_{n\ge1}p^nR=0$. Indeed, each integer coefficient is divisible
+by every power of $p$.
+
+In both cases $|J|<\kappa$ and $P\subseteq\bigoplus_{i\in J}e_iR$.
+Applying $E$ shows that the vectors $E(e_i)$ for $i\in J$ generate
+$P$, contrary to the minimality of $\kappa$.
+\end{proof}
+
+For a linear functional $f\colon M\to R$ write
+$\supp f=\{i<\kappa\mid f(e_i)\ne0\}$, and use the same convention
+over $k[F]$. The next lemma allows us to choose one coordinate of a
+split surjection $P\to M$ without disturbing the earlier choices.
+
+\begin{lemma}\label{unit}
+For every $J\subseteq\kappa$ with $|J|<\kappa$, there are a vector
+$u\in P$ and an $R$-linear functional $f\colon M\to R$ such that
+$f(u)=1$ and $\supp f$ is finite and disjoint from $J$.
+\end{lemma}
+
+\begin{proof}
+First work over $k[F]$. Expand the vectors $E_k(e_i)$, $i\in J$,
+in a basis of $P_k$. Fewer than $\kappa$ basis vectors occur in these
+finite expansions. By Lemma~\ref{rank} we can choose a basis vector $v$
+that occurs in none of them. For $w\in M_k$ let $\ell(w)$ be the
+coefficient of $v$ in $E_k(w)$. Then $\ell(v)=1$ and $\ell(e_i)=0$
+for $i\in J$. Setting $\ell(e_i)=0$ also for $i\notin\supp v$
+preserves both properties and gives $\ell$ finite support.
+
+Over $\Q$, choose positive integers $a,b$ clearing the denominators
+of $v$ and of the finitely many nonzero coefficients of $\ell$,
+respectively. Then $u=va$ belongs to $P$, and $f=b\ell$ restricts to
+a functional on $M$ with values in $R$. In particular, $f(u)=ab$.
+
+We may therefore choose $u\in P$ and $f\colon M\to R$ with finite
+support disjoint from $J$ so that $n=f(u)$ is the least positive
+integer attainable under these conditions. We shall show that if
+a prime $p$ divides $n$, then $n/p$ is attainable as well.
+
+\pagebreak[3]
+Suppose $n>1$ and write $n=pm$ with $p$ prime. Repeat the construction over $\Fp$
+with $J$ enlarged to $J\cup\supp u$. Lift the vector from $P/pP$ to $P$
+and the coefficients of the functional from $\Fp[F]$ to $R$, lifting
+zero coefficients to zero. This gives $y\in P$ and a finitely supported
+functional $h$ with support disjoint from $J$ such that
+\[
+  h(u)=0,\qquad h(y)\equiv1\pmod{pR}.
+\]
+The first equality holds in $R$ itself because we excluded the entire
+support of $u$. We can therefore adjust $f$ at $y$ without changing
+its value at $u$. Put
+\[
+  g=f+\bigl(1-f(y)\bigr)h.
+\]
+The factor $1-f(y)$ acts on the left, so $g$ is right $R$-linear.
+We have $g(u)=n$ and $g(y)\equiv f(y)+1-f(y)=1\pmod{pR}$.
+Write $g(y)=1+pz$ for some $z\in R$. Since the integer $m$ commutes
+with $z$, we get
+\[
+  g(ym-uz)=(1+pz)m-nz=m.
+\]
+The support of $g$ is still finite and disjoint from $J$. As $0<m<n$,
+this contradicts the choice of $n$. Hence $n=1$.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+We construct vectors $u_\alpha\in P$ and functionals
+$f_\alpha\colon M\to R$ for $\alpha<\kappa$ such that the $f_\alpha$
+have pairwise disjoint finite supports and
+\[
+ f_\alpha(u_\beta)=\delta_{\alpha\beta}.
+\]
+Suppose the pairs have been chosen for $\beta<\alpha$. Apply
+Lemma~\ref{unit} with
+\[
+ J=\bigcup_{\beta<\alpha}
+    \bigl(\supp u_\beta\cup\supp f_\beta\bigr).
+\]
+This set has size less than $\kappa$. The lemma gives $v\in P$ and
+$f_\alpha$ supported outside $J$ with $f_\alpha(v)=1$. In particular,
+$f_\alpha(u_\beta)=0$ for $\beta<\alpha$. To make the earlier functionals
+vanish on the new vector, set
+\[
+ u_\alpha=v-\sum_{\beta<\alpha}u_\beta f_\beta(v).
+\]
+The sum is finite because each index in $\supp v$ lies in at most
+one of the sets $\supp f_\beta$. For $\gamma<\alpha$, the induction hypothesis
+gives $f_\gamma(u_\alpha)=f_\gamma(v)-f_\gamma(v)=0$.
+Also $f_\alpha(u_\alpha)=f_\alpha(v)=1$. This completes the recursion.
+
+The resulting pairs define two homomorphisms
+\[
+ S\colon M\longrightarrow P,\quad S(e_\alpha)=u_\alpha,
+ \qquad
+ T\colon P\longrightarrow M,\quad
+ T(v)=\sum_{\alpha<\kappa} e_\alpha f_\alpha(v).
+\]
+The same finiteness argument shows that $T$ takes values in the direct
+sum. Since $TS=1_M$, we have $P\cong M\oplus Q$, where $Q=\ker T$.
+
+Finally, $Q$ is a direct summand of $P$ and hence of $M$, so write
+$M\cong Q\oplus Q'$. Since $\kappa$ is infinite,
+$\kappa\cdot\aleph_0=\kappa$ and $M\cong M^{(\mathbb N)}$.
+Eilenberg's argument~\cite{Bass} gives
+\[
+  P\cong Q\oplus(Q\oplus Q')^{(\mathbb N)}
+  \cong (Q\oplus Q')^{(\mathbb N)}\cong M.
+\]
+The middle isomorphism simply reindexes the copies of $Q$.
+\end{proof}
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\bibitem{Lewin}
+J.~Lewin, \emph{Free modules over free algebras and free group algebras:
+the Schreier technique}, Trans. Amer. Math. Soc. \textbf{145} (1969), 455--465.
+\bibitem{Hog}
+C.~Hog-Angeloni, \emph{A short topological proof of Cohn's theorem},
+in \emph{Topology and Combinatorial Group Theory}, Lecture Notes in Math.
+\textbf{1440}, Springer, 1990, 90--95.
+\bibitem{Bass}
+H.~Bass, \emph{Big projective modules are free}, Illinois J. Math.
+\textbf{7} (1963), 24--31.
+\end{thebibliography}
+\endgroup
+
+\end{document}

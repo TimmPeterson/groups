@@ -1,0 +1,196 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compile with XeLaTeX and the New Computer Modern fonts.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=22mm,bottom=24mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{NewCM10-Regular.otf}[
+  IgnoreFontspecFile,
+  BoldFont=NewCM10-Bold.otf,
+  ItalicFont=NewCM10-Italic.otf,
+  BoldItalicFont=NewCM10-BoldItalic.otf]
+\setmathfont{NewCMMath-Regular.otf}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Nonfree Retracts of Free Metabelian Groups},pdfauthor={}}
+\newtheorem*{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\parindent}{1.4em}
+\setlength{\emergencystretch}{1.25em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\coker}{coker}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\dd}{\mathrm d}
+
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 1pt}
+
+\begin{center}
+  \Large\bfseries Nonfree Retracts of Free Metabelian Groups
+\end{center}
+
+P.~Hall asked whether every projective object in the variety of metabelian groups is free in that variety~\cite[Problem~4.6]{KN}. Artamonov proved this when the abelianization has finite rank~\cite[Theorem~4]{Art}. Since the projective objects are precisely the retracts of free metabelian groups, the following theorem gives a negative answer in general.
+
+\begin{theorem}
+For every infinite cardinal $\kappa$, the free metabelian group of rank $\kappa$ has a retract $G$ which is not free metabelian and whose abelianization is free abelian of rank $\kappa$.
+\end{theorem}
+
+The key is a projective module over a Laurent polynomial ring. It becomes free when one variable is set equal to $1$, yet it has no free summand of rank one. We first explain how such a module yields the required retract. We then construct the module and prove the obstruction by polynomial identities and finite-dimensional linear algebra.
+
+\section*{1. From modules to groups}
+
+Let $A$ be free abelian, $R=\Z[A]$, and $I$ the augmentation ideal of $R$. Given an $R$-module $L$ and a surjection $d\colon L\to I$, form the metabelian group
+\[
+  G(L,d)=\{(a,v)\in A\ltimes L\mid d(v)=a-1\},\qquad
+  (a,v)(b,w)=(ab,v+aw).
+\]
+The identity $ab-1=(a-1)+a(b-1)$ makes this a subgroup. Its projection onto $A$ has kernel $\ker d$, identified with the pairs $(1,v)$ for $v\in\ker d$.
+
+\begin{lemma}\label{group}
+Suppose $d$ induces an isomorphism $L/IL\to I/I^2$. Then $G=G(L,d)$ has abelianization $A$. If $L$ is projective, so is $G$. If $G$ is free metabelian, then $L$ is free.
+\end{lemma}
+
+\begin{proof}
+For an extension $H\twoheadrightarrow A$ with abelian kernel $N$, write $\bar h$ for the image of $h$. Let $D(H)$ be the $R$-module on symbols $\delta h$ subject to
+\[
+ \delta(gh)=\delta g+\bar g\,\delta h.
+\]
+There is a natural exact sequence
+\[
+ 0\longrightarrow N\xrightarrow{\ \delta\ }D(H)
+ \xrightarrow{\ \partial\ }I\longrightarrow0,\qquad
+ \partial(\delta h)=\bar h-1.
+\]
+Indeed, $\delta(hnh^{-1})=\bar h\,\delta n$ for $n\in N$, so $\delta$ is $R$-linear on $N$ for the conjugation action. Choose lifts $r_a$ of $a\in A$ with $r_1=1$. The additive rule $a\,\delta h\mapsto r_a h r_{a\bar h}^{-1}$ respects the relations since consecutive lifts cancel. It gives a left inverse to $\delta|_N$. The quotient by $\delta N$ is $D(A)\simeq I$, since $\delta a\mapsto a-1$ has inverse $a-1\mapsto\delta a$ on the $\Z$-basis indexed by $a\ne1$.
+
+It follows that $h\mapsto(\bar h,\delta h)$ identifies $H$ with $G(D(H),\partial)$, since the second coordinates over $a$ fill the coset $\delta r_a+\delta N$. In particular, $D(G)\to L$, $\delta(a,v)\mapsto v$, is an isomorphism. Indeed, it induces the identity on both $\ker d$ and $I$ in the two exact sequences. Modulo $I$ the defining relation for $D(H)$ becomes additivity, so $D(H)/ID(H)\simeq H_{\ab}$. Applying this also to $H=A$ gives $I/I^2\simeq A$. Thus the isomorphism $L/IL\to I/I^2$ is precisely $G_{\ab}\to A$.
+
+Take any surjection $F\twoheadrightarrow G$ with $F$ free metabelian. Since $A$ is free abelian, we can split $F_{\ab}\to A$. Let $H$ be the inverse image in $F$ of this copy of $A$. Then $H$ maps onto $G$ since $F'$ maps onto $G'$, and $\ker(H\to A)=F'$ is abelian. If $L$ is projective, the induced surjection $D(H)\to D(G)\simeq L$ has an $R$-linear section $\sigma$. The surjection is over $I$, so $\partial\sigma=d$. Hence $(a,v)\mapsto(a,\sigma v)$ gives a section $G\to H\subseteq F$. Thus $G$ is a retract of $F$.
+
+Finally, if $G$ is free metabelian on $Y$, then $D(G)$ is free on the symbols $\delta y$. Indeed, arbitrary values $v_y$ in any $R$-module $V$ extend uniquely by sending $y$ to $(\bar y,v_y)$ in the metabelian group $A\ltimes V$ and taking second coordinates.
+\end{proof}
+
+\newpage
+\section*{2. Construction of the projective module}
+
+Take $A$ free abelian on $\{t\}\sqcup X$, where $|X|=\kappa$, and put $u=t-1$. We shall construct a projective $R$-module $P$ satisfying
+\begin{equation}\label{goal}
+ P/uP\simeq (R/uR)^{(X)},\qquad
+ \lambda(v)\ne1\quad(v\in P,\ \lambda\in\operatorname{Hom}_R(P,R)).
+\end{equation}
+The second condition says that $P$ has no free summand of rank one.
+
+\medskip\noindent
+\textit{Why this suffices.}
+The elements $x-1$ for $x\in X$ generate $I/uR$. Sending the corresponding basis vectors of $P/uP$ to these elements gives a surjection $P\to I/uR$. By projectivity it lifts to $b\colon P\to I$. Set
+\[
+ L=R\oplus P,\qquad d(r,v)=ur+b(v).
+\]
+Since $d(1,0)=u$, the map $d$ is onto. Modulo $I$, the class of $(1,0)$ and the reductions of the chosen basis of $P/uP$ map to the given basis of $I/I^2\simeq A$. Thus Lemma~\ref{group} applies.
+
+If $L$ were free, its basis would be infinite. A coordinate functional outside the support of $(1,0)$ would descend to $L/R(1,0)\simeq P$ and take the value $1$, contrary to~\eqref{goal}. Hence $G(L,d)$ is projective and nonfree. Our construction gives $|P|=\kappa$, so $|G(L,d)|=\kappa$ as well. The natural surjection from the free metabelian group on the underlying set of $G(L,d)$ therefore splits.
+
+\medskip\noindent
+\textit{Construction of $P$.}
+We seek a surjection whose kernel equations specialize to $p_n\cdot v_n=0$ for independent unit vectors $p_n$ in $\R^3$. Lemma~\ref{obstruction} will then rule out a free summand.
+
+Partition $X$ into sequences of triples $(x_{n,1},x_{n,2},x_{n,3})_{n\ge1}$. Within each sequence write ${z_n=(x_{n,j}-1)_{j=1}^3}$. With $e=(0,0,1)$ set
+\[
+ s_0=1,\qquad h_n=e+us_{n-1}z_n,\qquad s_n=h_n\cdot h_n \quad(n\ge1).
+\]
+Define
+\[
+ T\colon\bigoplus_{n\ge1}R^3\longrightarrow\bigoplus_{n\ge1}R,\qquad
+ (Tv)_n=h_n\cdot v_n+(1-s_n)v_{n+1,1}.
+\]
+When $s_n=1$, the kernel equation is $h_n\cdot v_n=0$ as desired. When $s_n=0$, the recursion gives $h_{n+1}=e$. This leaves the first coordinate of $v_{n+1}$ free for use in row $n$.
+
+To prove surjectivity, let $c_n$ be the $n$th standard generator of $\coker T$ and put $c_0=0$. Reading the columns gives
+\[
+ h_{n,1}c_n=-(1-s_{n-1})c_{n-1},\qquad h_{n,2}c_n=h_{n,3}c_n=0.
+\]
+If $c_{n-1}=0$, then $s_nc_n=0$. Since $h_{n+1,3}\equiv1\pmod{s_n}$, we get
+\[
+ c_n=h_{n+1,3}(1-s_n)c_n=-h_{n+1,1}h_{n+1,3}c_{n+1}=0.
+\]
+Thus $T$ is onto and splits since its target is free. Let $P$ be the direct sum of these kernels, one per sequence. It is projective. Modulo $u$, each $T$ selects the third coordinates. Splitting preserves the kernel under reduction, leaving two free coordinates per block. Thus $P/uP$ is free of rank $\kappa$ and $|P|=\kappa$.
+
+\medskip\noindent
+\textit{Specialization.}
+Suppose $\lambda(v)=1$ and extend $\lambda$ to the ambient free module. Multiplying $v$ by a monomial $D$ to clear its Laurent denominators, we may instead take $v$ with polynomial entries and $\lambda(v)=D$. In each sequence meeting the support of $v$, take a finite initial segment covering that support. Fix $c>2$ and in these blocks set
+\[
+ u=c,\qquad z_n=(p_n-e)/c,\qquad p_n\in\R^3,\quad p_n\cdot p_n=1,
+\]
+with all unit vectors chosen independently. Set the other $z_n$ to zero. Every generator of $A$ takes a value in $[1-2/c,1+c]$, so the substitution is defined on $R$. In the selected blocks $h_n=p_n$ and $s_n=1$ by induction. Hence $p_n\cdot v_n=0$.
+
+Relabel these blocks $1,\ldots,m$. The coefficients of $\lambda$ on them are bounded, being Laurent polynomials in variables bounded above and away from zero. The monomial $D$ is bounded away from zero. By Cauchy--Schwarz, $\lambda(v)=D$ forces $\sum_{i=1}^m v_i\cdot v_i$ to have a positive lower bound, contrary to Lemma~\ref{obstruction}.
+
+\newpage
+\section*{3. A polynomial obstruction}
+
+The following lemma replaces the topological argument in Roitman's example~\cite[pp.~61--62]{Roitman}.
+
+\begin{lemma}\label{obstruction}
+Let $p=(p_1,\ldots,p_m)$ range over all $m$-tuples of unit vectors in $\R^3$. If the polynomial triples $v_i(p)$ satisfy $p_i\cdot v_i=0$ for every $i$, then $\sum_i v_i\cdot v_i$ has no positive lower bound.
+\end{lemma}
+
+\begin{proof}
+Use polynomial differential forms on $p_i\cdot p_i=1$, so $p_i\cdot\dd p_i=0$. All products of forms are exterior products. In a block $p_i=(x,y,z)$ put
+\[
+ \omega_i=x\,\dd y\,\dd z+y\,\dd z\,\dd x+z\,\dd x\,\dd y,\qquad
+ \Omega=\omega_1\cdots\omega_m .
+\]
+Since $\dd x\,\dd y=z\omega_i$ and cyclically, every top form is a multiple of $\Omega$.
+
+\textit{An exact top form cannot have a uniformly positive coefficient.}
+Every polynomial form of degree $2m-1$ is a sum of terms $a\,\dd z\prod_{j\ne i}\omega_j$ and their cyclic variants. Differentiating gives $(x\partial_y-y\partial_x)a$ times $\Omega$. These coefficients are infinitesimal rotations of polynomials.
+
+Fix an exact form $f\Omega$ and take $d$ at least as large as the degrees of the polynomials $a$ above. The space of polynomial functions of degree at most $d$ on our tuples is a quotient of $\bigoplus_{k=0}^d(\R^{3m})^{\otimes k}$ by evaluation on $p$. Independent rotations of the blocks act orthogonally for the quotient inner product. Their infinitesimal generators are therefore skew-adjoint and kill constants. Thus $f$ is orthogonal to constants.
+
+By transitivity, only constants are fixed by all rotations. By finite dimensionality, finitely many rotations $U_j$ have the same common fixed space. Let $M$ be the average of the $U_j$ and their inverses. Then $1-M$ is self-adjoint with kernel the constants, since $\langle(1-M)b,b\rangle$ is half the mean of $\|b-U_jb\|^2$. Hence $f=b-Mb$ for some polynomial $b$. As $b$ is bounded and $\inf Mb\ge\inf b$, we cannot have $f\ge\varepsilon>0$.
+
+\textit{Approximating $\Omega$ by exact forms.}
+We show that a positive lower bound would give such an approximation. In one block suppress the index and set $q=v\cdot v$, $\beta=\det(p,v,\dd v)$ and $\gamma=\dd\beta+q\omega$. Then $\dd q\,\beta=q\gamma$. To check this, differentiate first and then choose oriented axes with $p=(0,0,1)$ and $v=(a,b,0)$ at the point in question. There $\dd v_3=-a\,\dd x-b\,\dd y$, giving
+\[
+ \beta=a\,\dd v_2-b\,\dd v_1,\qquad
+ \dd\beta=2\,\dd v_1\,\dd v_2-q\,\dd x\,\dd y .
+\]
+Thus $\dd(\beta/q)=-\omega$ wherever $q\ne0$. To avoid division, replace $1/q$ by the finite geometric sum $h_N(q)=\sum_{k=0}^{N-1}(1-q)^k$. By the product rule and $qh_N(q)=1-(1-q)^N$,
+\begin{equation}\label{key}
+ \omega+\dd\bigl(h_N(q)\beta\bigr)=(1-q)^{N-1}\bigl((1-q)\omega+N\gamma\bigr).
+\end{equation}
+
+Suppose the asserted lower bound exists. Rescaling the $v_i$ by a common constant, we may assume $0\le q_i\le1$ and $\sum q_i\ge\delta>0$. Multiply~\eqref{key} over all blocks. The left side is $\Omega$ plus an exact form, since each $\omega_i$ is closed. On the right the factors in parentheses are linear in $N$ with bounded coefficients. Since some $q_i\ge\delta/m$ at each point, the coefficient of $\Omega$ is bounded in absolute value by
+\[
+ C N^m\Bigl(\prod_i(1-q_i)\Bigr)^{N-1}\le C N^m(1-\delta/m)^{N-1}.
+\]
+For large $N$ this is less than $1/2$. Subtracting the product from $\Omega$ gives an exact form with coefficient greater than $1/2$, a contradiction.
+\end{proof}
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{2pt}
+\bibitem{KN}
+E.~I.~Khukhro, V.~D.~Mazurov (eds.).
+\href{https://arxiv.org/abs/1401.0300}{\textit{Unsolved Problems in Group Theory. The Kourovka Notebook.}}
+No.~21. Novosibirsk, 2026.
+\bibitem{Art}
+V.~A.~Artamonov.
+\href{https://doi.org/10.1070/IM1978v012n02ABEH001849}{Projective metabelian groups and Lie algebras}.
+\textit{Math. USSR-Izv.} \textbf{12} (1978), no.~2, 213--223.
+\bibitem{Roitman}
+M.~Roitman.
+\href{https://doi.org/10.1016/0021-8693(79)90188-1}{On projective modules over polynomial rings}.
+\textit{J. Algebra} \textbf{58} (1979), 51--63.
+\end{thebibliography}
+
+\end{document}
