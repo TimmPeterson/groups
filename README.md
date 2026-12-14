@@ -18,11 +18,8 @@ theorem Module.Projective.free_of_isFreeGroup (F : Type*) [Group F] [IsFreeGroup
 
 ## 2. Nonfree retracts of free metabelian groups
 
-There exists a projective object $G$ in the category of metabelian groups
-such that $G \not\cong F(Y)/F(Y)''$ for every set $Y$. Projectivity means
-that for every epimorphism $p \colon E \to B$ and every morphism
-$f \colon G \to B$ in this category, there is a morphism $s \colon G \to E$
-such that $p \circ s = f$.
+There exists a non-free projective metabelian group $G$ (in the category of metabelian groups)
+such that $G \not\cong F(Y)/F(Y)''$ for every set $Y$. 
 
 ```lean
 theorem exists_projective_nonfree_metabelian :
