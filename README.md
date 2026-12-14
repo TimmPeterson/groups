@@ -18,8 +18,7 @@ theorem Module.Projective.free_of_isFreeGroup (F : Type*) [Group F] [IsFreeGroup
 
 ## 2. Nonfree retracts of free metabelian groups
 
-There exists a non-free projective metabelian group $G$ (in the category of metabelian groups)
-such that $G \not\cong F(Y)/F(Y)''$ for every set $Y$. 
+There exists a non-free projective metabelian group $G$ (in the category of metabelian groups).
 
 ```lean
 theorem exists_projective_nonfree_metabelian :
