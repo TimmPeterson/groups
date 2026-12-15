@@ -13,7 +13,8 @@
   BoldItalicFont=NewCM10-BoldItalic.otf]
 \setmathfont{NewCMMath-Regular.otf}
 \usepackage[unicode,hidelinks]{hyperref}
-\hypersetup{pdftitle={Nonfree Retracts of Free Metabelian Groups},pdfauthor={}}
+\newcommand{\paperauthor}{Tima Petrov}
+\hypersetup{pdftitle={Nonfree Retracts of Free Metabelian Groups},pdfauthor={\paperauthor}}
 \newtheorem*{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \setlength{\parindent}{1.4em}
@@ -36,7 +37,9 @@
 \setlength{\belowdisplayshortskip}{5pt plus 2pt minus 1pt}
 
 \begin{center}
-  \Large\bfseries Nonfree Retracts of Free Metabelian Groups
+  {\Large\bfseries Nonfree Retracts of Free Metabelian Groups\par}
+  \smallskip
+  {\large\paperauthor\par}
 \end{center}
 
 P.~Hall asked whether every projective object in the variety of metabelian groups is free in that variety~\cite[Problem~4.6]{KN}. Artamonov proved this when the abelianization has finite rank~\cite[Theorem~4]{Art}. Since the projective objects are precisely the retracts of free metabelian groups, the following theorem gives a negative answer in general.
