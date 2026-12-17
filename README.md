@@ -1,5 +1,3 @@
-# Group theory and projective modules
-
 This repository collects four results in group theory and module theory.
 The first two have formal proofs in Lean 4.
 
