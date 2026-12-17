@@ -1,0 +1,617 @@
+% Standalone source. Compile twice with pdfLaTeX, XeLaTeX, or LuaLaTeX.
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[width=158mm,height=240mm,centering,headsep=6mm]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks,pdfauthor={Tima Petrov},
+  pdftitle={The abelianization of a countable power of a free group}]{hyperref}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{lem}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\cl}{cl}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Div}{Div}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cardc}{\mathfrak c}
+\newcommand{\one}{\mathbf 1}
+\raggedbottom
+\emergencystretch=1em
+\title[Abelianization of a countable power]{The abelianization of a countable power\\ of a free group}
+\author{Tima Petrov}
+\date{}
+\begin{document}
+\begin{abstract}
+We construct two sequences representing elements of order two in
+the abelianization of a countable power of a nonabelian free group.
+One uses a substitution on four letters and the other an ordered
+product over compositions into parts $1,2,3$. Their commutator lengths
+grow linearly, while their squares are products of two commutators.
+We show that all torsion in the abelianization of any product of
+free groups is killed by two, and compute the kernel of coordinatewise
+abelianization for countable powers.
+\end{abstract}
+\maketitle
+
+\section{Main results}
+
+Write $H_1(H)=H/H'$ for the first integral homology of a group.
+We use $[s,t]=sts^{-1}t^{-1}$ and write $\cl_H(w)$ for the least number
+of commutators with product $w$, with value $\infty$ off $H'$.
+For $G=F^\omega$ we have
+\begin{equation}\label{eq:width}
+ (g_n)\in G' \quad\Longleftrightarrow\quad \sup_n\cl_F(g_n)<\infty .
+\end{equation}
+Indeed, project a factorization to each coordinate. Conversely, pad
+the coordinate factorizations with trivial commutators and assemble
+them column by column.
+
+Kharlampovich and Myasnikov \cite[Theorem~4]{KM} proved that $H_1(G)$
+has elements of order two for any nonabelian free group $F$. Bartholdi,
+Ivanov and Fialkovski \cite[Theorem~D]{BIF} exhibited a word whose
+commutator length drops from three to two on squaring.
+Our first result gives an explicit sequence with unbounded drop.
+
+Let $F_2=F(x,y)$ and $F_4=F(a,b,c,d)$. Capital letters denote
+inverses. Define $\varphi:F_4\to F_4$ and $\psi:F_4\to F_2$ by
+\[
+\begin{array}{c|cccc}
+ &a&b&c&d\\ \hline
+ \varphi& abcd&bcDCBAb&cDBabc&dCBabcd\\
+ \psi&x&yXy&xy&YYx
+\end{array}
+\qquad u_n=\psi\varphi^n(bd).
+\]
+\begin{thm}\label{thm:words}
+For $n\ge0$ one has
+\[
+ \cl(u_n^2)=2,\qquad
+ \frac{n-1}{12000}\le \cl(u_n)\le \left\lfloor\frac{3n+5}{4}\right\rfloor .
+\]
+The composition formula of Section~\ref{sec:comp} gives words $v_m$ with
+$v_{3n+3}=u_n$, $\cl(v_m^2)\le2$ and $\cl(v_m)\to\infty$.
+Both sequences represent elements of order two in $H_1(F_2^\omega)$.
+\end{thm}
+
+Let $F$ be free of rank at least two, $B=H_1(F)$ and
+$\lambda=|F|^{\aleph_0}$. Parentheses in an exponent denote a direct sum.
+Give $G$ the product topology with $F$ discrete.
+
+\begin{thm}\label{thm:kernel}
+With $K=\overline{G'}/G'$, the short exact sequence
+\[
+ 0\longrightarrow K\longrightarrow H_1(F^\omega)
+ \xrightarrow{\ \rho\ } H_1(F)^\omega\longrightarrow0
+\]
+splits noncanonically. As an abstract abelian group,
+\[
+ K\cong(\Z/2)^{(\lambda)}\oplus B^\omega/B^{(\omega)}.
+\]
+If $F$ is countable, then, with $\Z_p$ the $p$-adic integers,
+\begin{equation}\label{eq:expanded}
+ K\cong(\Z/2)^\omega\oplus\frac{\Z^\omega}{\Z^{(\omega)}}
+ \cong(\Z/2)^\omega\oplus\Q^\omega\oplus\prod_{p\ \mathrm{prime}}\Z_p^\omega .
+\end{equation}
+\end{thm}
+
+\section{The substitution and its decoding}\label{sec:subst}
+
+Set $U=abcd$, $V=cDBa$ and $R=UV^{-1}$. The words
+$\varphi(U)$ and $\varphi(V)$ are obtained by appending the same
+suffix to $U$ and $V$, respectively. Thus $\varphi(R)=R$.
+Also $\psi(U)=\psi(V)=xyXyxYx$. The identity
+\begin{equation}\label{eq:square}
+ R=[a,bcd]\, b[c,dbd]b^{-1}\,(bd)^2
+\end{equation}
+gives $\cl(u_n^2)\le2$. In particular $u_n\in F_2'$, since
+$H_1(F_2)$ is torsion-free.
+
+For the lower bound we shall recover intervals in the four-letter
+word from intervals in its two-letter image. Put
+\[
+ P_n=\varphi^n(U),\qquad Q_n=\varphi^n(V),\qquad L_n=|P_n|.
+\]
+As strings, $P_n=UX_n$ and $Q_n=VX_n$ for a common suffix $X_n$.
+Indeed this holds for $n=0$, and applying $\varphi$ preserves the
+assertion. The adjacent pairs in $P_n,Q_n,\varphi^n(bd)$ all occur
+in the following table. It contains the initial pairs, is closed under
+inversion, and includes every pair in the image of each listed pair.
+In particular these words are reduced.
+\[
+\begin{array}{c|l@{\qquad\qquad}c|l}
+ \text{Image}&\text{Pairs}&\text{Image}&\text{Pairs}\\ \hline
+ xyX&ab,\ db,\ cD& XyX&DC,\ Ab\\
+ Xyx&bc,\ DB& XYx&CB,\ bd\\
+ xYx&cd,\ Ba& xYX&BA,\ dC,\ BD
+\end{array}
+\]
+
+Each letter contributes one \emph{mark}, its $x$ or $X$ in the image
+under $\psi$. The image column records the reduced string from one
+mark to the next, inclusive. There is exactly one $y$ or $Y$ between
+them, so all marks survive. Since $\varphi^n(bd)$ starts in $b$ and
+ends in $d$, the word $u_n$ starts in $y$, ends in $x$ and is
+cyclically reduced.
+
+\begin{lem}\label{lem:decode}
+Nine consecutive marks, together with the letters between them,
+determine the source letter of the middle mark. Inverting the
+string inverts that letter.
+\end{lem}
+\begin{proof}
+Let $D_j$ consist of unordered pairs of distinct letters that can start
+two paths of $j$ steps with the same marked image, allowing every step
+in the table. Start with pairs having the same mark. Retain $\{s,t\}$
+in $D_{j+1}$ if there are steps $su,tv$ with the same image and
+either $u=v$ or $\{u,v\}\in D_j$. Writing $st$ for $\{s,t\}$ gives
+\[
+\begin{array}{c|l}
+ j&D_j\\ \hline
+ 0&ac,\ ad,\ aB,\ cd,\ cB,\ dB,\ Ab,\ AC,\ AD,\ bC,\ bD,\ CD\\
+ 1&ac,\ ad,\ cd,\ cB,\ dB,\ AD,\ bC,\ bD\\
+ 2&ac,\ ad,\ cd,\ cB,\ AD,\ bC,\ bD\\
+ 3&ac,\ ad,\ cd,\ cB,\ AD,\ bD\\
+ 4&ac,\ ad,\ cd,\ cB,\ bD
+\end{array}
+\]
+Ambiguity at the centre would put both $\{s,t\}$ and
+$\{s^{-1},t^{-1}\}$ in $D_4$, which is impossible. The assertion
+about inversion follows from the symmetry of the table.
+\end{proof}
+
+A nontrivial square in a free group cannot be a single commutator.
+Indeed, a relation $[s,t]=z^2$ defines a map from the closed
+nonorientable surface of genus three to a graph with fundamental
+group $\langle s,t,z\rangle$. The map is surjective on $\pi_1$, so
+the pullback on $H^1(-;\F_2)$ is injective. Its image is totally
+isotropic for the nonsingular cup product pairing in dimension three,
+hence has dimension at most one. The subgroup is therefore cyclic
+and $z=1$. This proves $\cl(u_n^2)=2$.
+
+\section{A lower bound for commutator length}\label{sec:lower}
+
+Fix $n$ and put $g=\cl(u_n)$. In $P_n$ let $S$ consist of the positions
+in the two blocks $\varphi^n(b)$ and $\varphi^n(d)$.
+
+\begin{lem}\label{lem:cuts}
+There are $r\le6g$ pairs of intervals in $S$ spelling mutually
+inverse words. The $2r$ intervals are disjoint and leave at most
+$16r$ positions uncovered.
+\end{lem}
+\begin{proof}
+The cyclic word $u_n$ splits into at most $6g-3$ pairs of inverse
+intervals. To see this, map an oriented
+surface of genus $g$ with one boundary component to a rose, reading
+the word on the boundary. Transversality to one interior point of
+each edge gives disjoint arcs pairing inverse letters, and possibly
+circles which we ignore. Thicken the boundary and the arcs, then
+cap the inner boundary curves by discs. This can only increase Euler
+characteristic. The resulting surface retracts onto a graph with
+one vertex per disc and one edge per band. There are no leaves by
+cyclic reduction. Suppressing vertices of degree two combines parallel
+arcs into inverse intervals. Now $3V\le2E'$ and $V-E'\ge1-2g$,
+so there are at most $E'\le6g-3$ bands.
+
+Cut at the base point of $u_n$ and between the last mark of the
+$b$-block and the first of the $d$-block. Copying each cut to its
+partner gives $r\le6g$ pairs. Trim four marks from each end of
+each interval, discarding intervals with at most eight marks.
+Lemma~\ref{lem:decode} transfers the surviving pairs to $S$, losing
+at most $16r$ positions.
+\end{proof}
+
+\subsection*{Four chains}
+Match the four blocks of $P_n$ with their occurrences in $Q_n$,
+reversing the order of positions for $b$ and $d$. Identify the two
+copies of $X_n$ by position. This defines a partial injection $T_n$
+on the positions of $P_n$. Draw an arrow $s\to T_ns$ whenever the
+matched position lies in $X_n$. An arrow preserves the underlying
+letter and reverses its sign exactly when $s\in S$.
+
+Read $P_n$ and $Q_n$ as paths ending at the identity in the Cayley
+tree of $F_4$. Positions are unoriented edges. On block $i$ the
+matching is left translation by $\varphi^n(h_i)$, where
+\begin{equation}\label{eq:basis}
+ (h_a,h_b,h_c,h_d)=(bcd,Abcd,Abdd,Abd).
+\end{equation}
+Indeed, if $s,t$ are the suffixes following the occurrences in $U,V$,
+respectively, then $h_i=t^{-1}s$ in a direct match and
+$h_i=t^{-1}is$ in a reversed match.
+
+The four translations freely generate. The exponent-sum matrices
+of both tuples $(h_i)$ and $(\varphi(i))$ have determinant one by
+inspection of \eqref{eq:basis} and the substitution. Thus the subgroup
+generated by the $\varphi^n(h_i)$ is free of rank four, and the
+generating tuple is a basis by Hopficity. A cycle of arrows would give
+a nonempty positive word fixing an edge, which is impossible. There
+are $L_n-4$ arrows, hence exactly four chains. The prefix $U$ contains
+all four letters, so there is one chain for each letter up to sign.
+
+\begin{lem}\label{lem:route}
+Let two disjoint intervals of length $\ell$ in $P_n$ spell equal
+or mutually inverse words. All corresponding pairs of positions are
+joined along the chains by the same sequence of block translations
+or their inverses. Its length is at most $98L_n/\ell$.
+\end{lem}
+\begin{proof}
+A single left translation aligns the two paths, reversing the second
+if necessary. It is determined by the image of any one unoriented
+edge, since the edge stabilizers are trivial. Each chain path writes
+this translation as a reduced word in the free basis above, so all
+paths have the same labels and direction. Interchange the intervals
+to make the direction forward. Each intermediate image is an interval
+of length $\ell$, since each step acts on a single block with slope
+$1$ or $-1$.
+
+A level-$k$ block in $P_n=\varphi^k(P_{n-k})$ is the image of a single
+letter. Each such block has length between $L_k/7$ and $L_k$, and
+$4L_k\le L_{k+1}\le7L_k$. Indeed every letter image contains all
+four types and has length between four and seven.
+An arrow of $T_{n-k}$ lifts to a matching of entire level-$k$ blocks
+under $T_n$, since substitution respects inversion and the common
+suffix. Conversely, an arrow of $T_n$ whose target is beyond position
+$L_k$ projects to an arrow of $T_{n-k}$, beyond the expanded prefix
+$\varphi^k(V)$.
+
+For $\ell\le8$ the assertion follows from the chain length bound
+$L_n$. Otherwise take the largest $k$ with $2L_k<\ell$. Follow a
+middle position of the moving interval. It remains a middle position,
+hence lies beyond $L_k$ throughout. Its path projects to a chain at
+level $n-k$. Since $L_k\ge\ell/14$, the length is at most
+\[
+ L_{n-k}\le 7L_n/L_k\le98L_n/\ell .\qedhere
+\]
+\end{proof}
+
+\subsection*{Counting changes of parity}
+In Lemma~\ref{lem:cuts} let $E\le16r$ count the uncovered positions
+and let $\ell_j$ be the common interval length in pair $j$. Fix $0\le k\le n-2$. Call a pair long if
+$\ell_j\ge7L_k$. For each long pair join its corresponding positions
+by the forward paths of Lemma~\ref{lem:route}.
+
+Let $f(s)\in\F_2$ count, modulo two, the paths using the arrow
+entering $s$, with value zero if there is no such arrow. At an
+interior point of a path the incoming and outgoing contributions
+cancel. The endpoints are precisely the positions covered by long
+pairs. Thus on existing arrows
+\[
+ f(T_ns)+f(s)=\one_S(s)
+ \quad\text{with at most}\quad
+ E_k=E+2\sum_{\rm short}\ell_j\ \text{exceptions}.
+\]
+Let $J$ count changes of $f$ between consecutive positions in $P_n$.
+For a long pair whose paths have length $p$, its contribution to $f$
+is the sum of the indicators of $p$ successive images of an interval,
+including the last and excluding the first. Each has at most two
+changes, so
+\[
+ J\le196L_n\sum_{\rm long}\ell_j^{-1}.
+\]
+
+Suppose $E_k<L_k/7$. Every level-$(k+2)$ block contains level-$k$
+blocks corresponding to $b$ and $B$, since every $\varphi^2(i)$
+contains both signs of $b$. In $P_{n-k}$ the two positions belong
+to the same chain, and the path between them reverses sign an odd
+number of times. Lifting it gives at least $L_k/7$ disjoint paths,
+one per position of the initial block. One avoids all exceptions.
+On that path the displayed parity equation gives different endpoint
+values. Hence $f$ changes inside every level-$(k+2)$ block. Such
+blocks have length at most $49L_k$, whence $J\ge L_n/(49L_k)$.
+
+Combining this case with $E_k\ge L_k/7$ gives
+\[
+ 1\le \frac{7E}{L_k}
+ +14\sum_{\rm short}\frac{\ell_j}{L_k}
+ +9604\sum_{\rm long}\frac{L_k}{\ell_j}.
+\]
+Sum over $k$. Since $L_0=4$ and the lengths grow at least fourfold,
+$\sum_k1/L_k\le1/3$. For each pair the short and long ratios sum
+to at most $28/3$ and $4/21$, respectively, by geometric summation.
+Consequently
+\[
+ n-1\le 7E/3+1960r\le11984g .
+\]
+This proves the lower bound in Theorem~\ref{thm:words}.
+
+\section{An ordered product over compositions}\label{sec:comp}
+
+Use the basis $s=x^{-1}y$, $t=y$ of $F_2$. Let $\iota$ be the automorphism inverting
+both basis elements. Let $\mathcal R$ reverse words in this basis
+without changing signs. Thus $\iota(w)=\mathcal R(w)^{-1}$.
+
+Let $\mc_m$ consist of all compositions of $m$ into parts $1,2,3$.
+Compare two compositions at their first differing position, starting
+at position one. Use the order $2,3,1$ at odd positions and $1,3,2$
+at even positions. Put
+\[
+ \eps(c)=(-1)^{\#\{j:c_j\ne3\}},\qquad
+ z(c)=\begin{cases}s&\text{if the last part is }2,\\
+ t&\text{otherwise.}\end{cases}
+\]
+The empty composition has sign $+1$ and letter $t$. Define
+\begin{equation}\label{eq:compositions}
+ W_m=\prod_{c\in\mc_m}^{\longrightarrow} z(c)^{\eps(c)},\qquad
+ v_m=W_m\,\iota(W_m)=
+ \biggl(\prod_{c\in\mc_m}^{\longrightarrow} z(c)^{\eps(c)}\biggr)
+ \biggl(\prod_{c\in\mc_m}^{\longrightarrow} z(c)^{-\eps(c)}\biggr).
+\end{equation}
+For example, $\mc_3$ in order is $21,3,111,12$, so $W_3=ts$
+and $v_3=[t,s]$.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:words}]
+Introduce the maps $\sigma:F_4\to F_4$ and $\theta:F_4\to F_2$
+by listing their values on $(a,b,c,d)$ in order,
+\[
+ \sigma=(D,CB,Ab,cD),\qquad \theta=(x,y,1,Y).
+\]
+Write $f_m=\theta\sigma^m$. Since $\theta(U)=\theta(V)$ and
+$\sigma(U)=U^{-1}bcD$, $\sigma(V)=V^{-1}bcD$, every $f_m$
+identifies $U$ and $V$. Direct substitution gives
+\[
+ \sigma^3=(V,bcDCBAb,cDBabc,dCBV),\qquad
+ f_{m+3}=f_m\varphi,\qquad f_3=\psi .
+\]
+Thus $f_{3n+3}(bd)=u_n$.
+
+To identify \eqref{eq:compositions}, put
+$p_m=f_m(b)$, $q_m=f_m(D)$ and $h_m=f_m(C)$. The substitution gives
+\[
+ p_{m+1}p_m=q_mq_{m+1}=h_m,\qquad
+ h_m=p_{m-1}^{-1}q_{m-2}=p_{m-2}q_{m-1}^{-1}\quad(m\ge2).
+\]
+The second expression for $h_m$ follows from the first equality
+at index $m-2$. For $m=0,1,2$ the pairs $(p_m,q_m)$ are
+$(t,t),(t^{-1},t^{-1}),(s^{-1}t,ts^{-1})$. Inductively the two
+expressions for $h_m$ give $\mathcal R(h_m)=h_m$, and hence
+$\mathcal R(p_{m+1})=q_{m+1}$.
+
+Group the compositions by their first part $2,3,1$. In each group
+the suffix order is reversed. Parts $2$ and $1$ change the sign,
+while $3$ preserves it. Therefore
+\[
+ W_m=W_{m-2}^{-1}\mathcal R(W_{m-3}) W_{m-1}^{-1}\qquad(m\ge3).
+\]
+This is the recurrence for $p_m$ with the same first three values.
+It follows that $v_m=p_m q_m^{-1}=f_m(bd)$. Equation~\eqref{eq:square}
+now gives $\cl(v_m^2)\le2$.
+
+Finally, putting $z=bc$, direct multiplication gives
+\begin{align*}
+ \sigma(bd)&=[C,B]\, B(bd)^{-1}b,\\
+ \sigma^4(bd)&=(abc)^{-1}(bd)\,[z^{-1}Uz^{-1}V,z]\,(abc).
+\end{align*}
+The first identity gives $|\cl(v_{m+1})-\cl(v_m)|\le1$, so the lower
+bound along $v_{3n+3}$ implies divergence along the full sequence.
+The second gives $\cl(v_{m+4})\le\cl(v_m)+1$. Since $v_0=v_1=1$,
+$v_2=[Y,x]$ and $v_3=[t,s]$, we obtain $\cl(v_m)\le\lfloor(m+2)/4\rfloor$.
+Taking $m=3n+3$ yields the asserted upper bound. The order-two
+claims follow from \eqref{eq:width}.
+\end{proof}
+
+\section{Torsion in the comparison kernel}\label{sec:torsion}
+
+\begin{thm}\label{thm:torsion}
+For any product $P=\prod_{i\in I}F_i$ of free groups, let $K_I$ be the
+kernel of coordinatewise abelianization on $H_1(P)$. Then
+\[
+ \Tor H_1(P)=\Tor K_I=K_I[2].
+\]
+In particular, every nonzero torsion element of $K$ has order two.
+\end{thm}
+
+This answers the question on $3$-torsion in \cite[p.~201]{BIF}.
+The result is implicit in Kharlampovich and Macdonald
+\cite[Lemma~3.15]{KMa}.
+
+\begin{proof}
+Let $w\in P$ and suppose $m[w]=0$ for some $m\ge1$.
+Write $w^m=\prod_{k=1}^g[a_k,b_k]$
+with $g\ge1$. This gives a map $f:H\to P$ sending $z$ to $w$, where
+\[
+ H=\left\langle z,x_1,y_1,\ldots,x_g,y_g\ \middle|\
+ z^m=\prod_{k=1}^g[x_k,y_k]\right\rangle .
+\]
+Let $\Gamma$ be free of rank $2g+1$. The cited lemma gives a finite
+list $\alpha_j:H\to L_j$ such that each map $H\to\Gamma$ factors
+through some $\alpha_j$. In the lemma's NTQ presentations,
+each $L_j$ is built from $\Gamma$ by steps $A\mapsto\langle A,X\mid S\rangle$
+admitting a solution in $A$. Outside commutator relators, each new
+letter occurs at most twice in $S$, counting both signs.
+
+A solution gives a retraction, so $H_1(A)$ splits off. The remaining
+summand is $\Z^X/\langle R_s:s\in S\rangle$, where $R_s$ records
+exponent sums in $X$. Torsion classes are represented by integral
+vectors in the rational span of the $R_s$. For
+$r(t)=\lfloor t\rfloor+\lceil t\rceil$ we have
+\[
+ v=\sum_s t_s R_s\in\Z^X,\quad t_s\in\Q
+ \qquad\Longrightarrow\qquad 2v=\sum_s r(t_s)R_s .
+\]
+Indeed, $r$ is odd and $r(a)+r(b)=2(a+b)$ for $a+b\in\Z$.
+Each coordinate has at most two signed terms, so the identity applies
+coordinatewise. Induction gives $2\Tor H_1(L_j)=0$.
+
+Each $f_i(H)$ acts freely on the Cayley tree of $F_i$, hence is free
+(collapse a spanning tree in the quotient graph). Its abelianization
+bounds its rank by $2g+1$. Identify it with a free factor of $\Gamma$ and
+retract after factorization to obtain $f_i=\beta_i\alpha_{j(i)}$.
+Thus $f$ factors through the \emph{finite} product $\prod_j L_j$,
+whose abelianization is $\prod_j H_1(L_j)$. As $m[z]=0$, we get
+$2[w]=0$. All torsion lies in $K_I$ since $\prod_i H_1(F_i)$
+is torsion-free.
+\end{proof}
+
+Since $[\alpha_j(z)]$ is killed by $m$ and by $2$, we also obtain,
+for $d=\gcd(m,2)$ and any word $w$ in any free group,
+\[
+ \cl(w^m)\le g \quad\Longrightarrow\quad
+ \cl(w^d)\le\max_j\cl_{L_j}(\alpha_j(z)^d)<\infty .
+\]
+
+\section{The comparison kernel}\label{sec:kernel}
+
+The map $\rho$ is onto by coordinatewise lifting. Its kernel is
+$(F')^\omega/G'$, and $(F')^\omega=\overline{G'}$ since every
+finitely supported sequence in $(F')^\omega$ belongs to $G'$.
+By Theorem~\ref{thm:torsion}, $T=\Tor K=K[2]$. Thus $T\cap2K=0$,
+since $2z\in T$ implies $z\in T$.
+A linear retraction of $K/2K$ onto the image of $T$ splits off $T$.
+Write $C=K/T$.
+
+\subsection*{A diagonal argument}
+We include the short cotorsion argument for this product
+(cf.\ \cite[Theorem~2.0.6]{BS}). For any $a_i\in K$, $i\ge1$,
+the equations
+\begin{equation}\label{eq:diag}
+ b_i-(i+1)b_{i+1}=a_i
+\end{equation}
+have a simultaneous solution. Choose representatives $(a_{i,n})_n$
+in $(F')^\omega$. In coordinate $n$ set $b_{i,n}=1$ for $i>n$
+and work backwards by $b_{i,n}=a_{i,n}b_{i+1,n}^{\,i+1}$. Each
+equation holds off finitely many coordinates, which suffices in $K$.
+
+The presentation of $\Q$ on $1/i!$ with the corresponding consecutive
+relations identifies this property with $\Ext^1_{\Z}(\Q,K)=0$.
+Every torsion-free abelian group embeds in a direct sum of copies
+of $\Q$. Since $\Ext^2_{\Z}=0$, the same vanishing holds with
+$\Q$ replaced by $B^\omega$. This proves the splitting in
+Theorem~\ref{thm:kernel}.
+
+\begin{lem}\label{lem:class}
+Suppose a torsion-free abelian group $A$ admits solutions
+of \eqref{eq:diag} for all right-hand sides in $A$. Put
+\[
+ D=\bigcap_{i\ge1}i!A,\qquad d=\dim_{\Q}D,\qquad
+ r_p=\dim_{\F_p}(A/pA).
+\]
+Then
+\begin{equation}\label{eq:class}
+ A\cong\Q^{(d)}\oplus
+ \prod_{p}\varprojlim_j(\Z/p^j)^{(r_p)} .
+\end{equation}
+\end{lem}
+\begin{proof}
+Uniqueness of division makes $D$ divisible. The map
+$A\to\varprojlim_i A/i!A$ is onto. Indeed, for compatible residues
+choose lifts $u_i$ and write $u_{i+1}-u_i=i!a_i$. A solution of
+\eqref{eq:diag} makes $u_i+i!b_i$ independent of $i$.
+The kernel $D$ splits off by injectivity, and the Chinese remainder
+theorem decomposes the limit into the factors $\varprojlim_j A/p^jA$.
+Lift a basis of $A/pA$ to $A$. The same lifts form a basis modulo
+each $p^j$. Successive reduction and division by $p$ give generation,
+and applying the same procedure to a relation gives independence
+by torsion-freeness. The bases are compatible under reduction.
+\end{proof}
+
+\subsection*{Computing the dimensions}
+The group $C$ inherits \eqref{eq:diag} by lifting the right-hand sides.
+We claim that
+\begin{equation}\label{eq:ranks}
+ \dim_{\F_2}T=\dim_{\Q}\Div(C)=\dim_{\F_p}(C/pC)=\lambda
+ \qquad\text{for every prime }p,
+\end{equation}
+where $\Div(C)=\bigcap_i i!C$. The upper bound is $|G|=\lambda$.
+
+We first construct three sequences in $F_2$. For $T$ use $(u_n)$
+from Theorem~\ref{thm:words}. For the other two let
+$M=\bigoplus_{j\ge1}\Z e_j$ with the $\ell^1$ norm, and set
+\[
+ \Delta(w)=\sum_{x^r\text{ a maximal syllable of }w}
+                 \sgn(r)e_{|r|}.
+\]
+In a product, cancelled syllables contribute zero in pairs and at
+most one pair merges. Thus $\|\Delta(uv)-\Delta(u)-\Delta(v)\|_1\le3$.
+Coordinatewise application induces a homomorphism
+\[
+ F_2^\omega\longrightarrow M^\omega/
+ \{(m_n):\sup_n\|m_n\|_1<\infty\}.
+\]
+The target is torsion-free, so on $(F_2')^\omega$ the map factors
+through the corresponding $C$. In particular, if a sequence
+$(w_n)$ represents a class in $pC$, the distances from $\Delta(w_n)$
+to $pM$ are uniformly bounded.
+
+\begin{samepage}
+For $i\ge1$ put
+\[
+ h_i=x^{3i}yxyx^{-(3i+1)}y^{-2},\qquad H_n=h_1\cdots h_n .
+\]
+Each $h_i$ lies in $F_2'$, and
+$\Delta(h_i)=e_{3i}+e_1-e_{3i+1}$. These vectors add exactly
+across the displayed word boundaries, also in powers of $H_n$.
+The vector $\Delta(H_n)$ is at distance at least $n$ from $pM$,
+since it has coefficient one at $n$ distinct indices $3i$.
+Hence $(H_n)$ is nonzero in $C/pC$ for every $p$.
+The class of $(H_n^{n!})$ is nonzero by the same norm test and belongs
+to $\Div(C)$, since each fixed integer divides $n!$ on a tail.
+\par\end{samepage}
+
+For countable $F$, choose a free factor $F_2$ and restrict each
+sequence to an infinite set of coordinates, putting the identity
+elsewhere. All three tests still work, by retraction to $F_2$.
+There are $\cardc=2^{\aleph_0}$ pairwise almost disjoint infinite
+sets, obtained by numbering finite binary strings and taking the
+prefixes of each infinite branch. In any finite relation each term
+can be isolated on infinitely many coordinates. This proves independence
+in all three spaces, after clearing denominators in the rational case.
+
+If the rank $\kappa$ is uncountable, index disjoint pairs of free
+generators by the nonempty finite strings over $\kappa$. For each
+branch $\alpha\in\kappa^\omega$ use in coordinate $n$ the pair
+labelled by its length-$n$ prefix. Coordinatewise retractions onto
+the pairs of one branch kill every other branch on a tail. This
+gives $\kappa^{\aleph_0}=\lambda$ independent classes in each case
+and proves \eqref{eq:ranks}.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:kernel}]
+The torsion-free group $B^\omega/B^{(\omega)}$ satisfies
+\eqref{eq:diag} by the same truncation argument. Its invariants
+$d,r_p$ are all $\lambda$. Use $(n!e)$ and $(e)$ for a basis
+element $e$ of $B$, and repeat the support or prefix argument
+with single basis elements in place of pairs. Lemma~\ref{lem:class}
+therefore identifies this quotient with $C$ and gives
+\[
+ K\cong(\Z/2)^{(\lambda)}\oplus\Q^{(\lambda)}
+       \oplus\prod_p\varprojlim_j(\Z/p^j)^{(\lambda)}.
+\]
+
+For countable $F$ the same comparison applies to
+$\Z^\omega/\Z^{(\omega)}$. Both $\Q^\omega$ and $\F_p^\omega$
+have dimension $\cardc$ over their respective fields. Finally
+$\Z_p^\omega$ is complete for the $p$-adic filtration and reduces
+to $\F_p^\omega$ modulo $p$. Lifting a basis as in
+Lemma~\ref{lem:class} identifies it with
+$\varprojlim_j(\Z/p^j)^{(\cardc)}$. Thus
+\[
+ \Z^\omega/\Z^{(\omega)}
+ \cong\Q^\omega\oplus\prod_p\Z_p^\omega ,
+\]
+and $(\Z/2)^{(\cardc)}\cong(\Z/2)^\omega$ gives \eqref{eq:expanded}.
+\end{proof}
+
+\begin{thebibliography}{BIF}
+\bibitem{BS}
+I.~Barnea and S.~Shelah,
+\href{https://doi.org/10.1007/s11856-018-1741-x}{The abelianization of inverse limits of groups},
+\emph{Israel J. Math.} \textbf{227} (2018), 455--483.
+\bibitem{BIF}
+L.~Bartholdi, S.~O.~Ivanov and D.~Fialkovski,
+\href{https://ems.press/journals/ggd/articles/12655883}{On commutator length in free groups},
+\emph{Groups Geom. Dyn.} \textbf{18} (2024), 191--202.
+\bibitem{KMa}
+O.~Kharlampovich and J.~Macdonald,
+\href{https://doi.org/10.1515/jgt-2013-0007}{Effective embedding of residually hyperbolic groups into direct products of extensions of centralizers},
+\emph{J. Group Theory} \textbf{16} (2013), 619--650.
+\href{https://arxiv.org/abs/1202.3835}{arXiv:1202.3835}.
+\bibitem{KM}
+O.~Kharlampovich and A.~Myasnikov,
+\href{https://web.stevens.edu/algebraic/alexeim/Publications/All_files_new/impb5_48.pdf}{Implicit function theorem over free groups and genus problem},
+in \emph{Knots, Braids, and Mapping Class Groups}, AMS/IP Stud. Adv. Math.
+\textbf{24}, Amer. Math. Soc., Providence, RI, 2001, 77--83.
+\end{thebibliography}
+\end{document}
+

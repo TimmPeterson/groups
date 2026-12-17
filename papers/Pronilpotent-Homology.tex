@@ -1,0 +1,784 @@
+% Standalone source. Compile with pdfLaTeX twice, or with Tectonic.
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[width=162mm,height=248mm,centering,headsep=6mm]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks,pdfauthor={Tima Petrov},
+  pdftitle={The homological dimension of a free pronilpotent completion}]{hyperref}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{lem}{Lemma}[section]
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\G}{\Gamma}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\Nov}{\mathcal N}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\gr}{\operatorname{gr}}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\hd}{hd}
+\DeclareMathOperator{\fd}{fd}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\raggedbottom
+\emergencystretch=1.5em
+\title[Homological dimension of a free pronilpotent completion]{The homological dimension of a free\\ pronilpotent completion}
+\author{Tima Petrov}
+\date{Research draft for verification --- 17 December 2026}
+\begin{document}
+\begin{abstract}
+We prove that the pronilpotent completion of every noncyclic free
+group has integral homological dimension two and torsion-free
+second integral homology.
+\end{abstract}
+\maketitle
+\vspace{-\baselineskip}
+\section{Main results}
+
+Let \(F\) be a free group of arbitrary rank. We consider the
+underlying discrete group of its integral pronilpotent completion
+\[
+ \G=\widehat F=\varprojlim_{n\ge1}F/\gamma_{n+1}F,\qquad
+ \gamma_1F=F,\quad \gamma_{n+1}F=[F,\gamma_n F].
+\]
+Write \(C=H_2(\G;\Z)\). The dimension \(\hd_{\Z}\G\) is the flat
+dimension of the trivial \(\Z\G\)-module \(\Z\). Equivalently, it is
+the least \(d\) such that \(H_j(\G;M)=0\) for all right
+\(\Z\G\)-modules \(M\) and all \(j>d\).
+
+\begin{thm}\label{A}
+For every noncyclic free group \(F\),
+\[
+                         \hd_{\Z}\widehat F=2.
+\]
+\end{thm}
+
+\begin{thm}\label{B}
+Let \(F\) be noncyclic and put \(\lambda=|F|^{\aleph_0}\).
+Then \(C\) is torsion-free and, for every integer \(m\ge2\),
+\[
+\begin{aligned}
+ C\otimes_{\Z}\Q &\simeq \Q^{(\lambda)},\\
+ C\otimes_{\Z}\Z/m &\simeq (\Z/m)^{(\lambda)},\\
+ \Ext^1_{\Z}(\Q,C)&\simeq \Q^{(\lambda)}.
+\end{aligned}
+\]
+\end{thm}
+
+Parentheses denote direct sums. In particular \(\lambda=2^{\aleph_0}\)
+for finite or countably infinite rank at least two. In ranks zero
+and one the completion is \(F\) itself, the homological dimension
+is respectively zero and one, and \(C=0\).
+
+Bousfield proved uncountability of \(C\), and Ivanov and Mikhailov
+proved uncountability with prime field coefficients in finite rank.
+Basok, Ivanov and Mikhailov \cite{BIM} proved that
+\(\Ext^1_{\Z}(\Q,C)\ne0\) and asked whether \(H_3(\G;\Z)=0\).
+Theorem~\ref{A} gives vanishing in all degrees above two.
+The cohomological dimension of \(\G\) is a separate question.
+
+The main step is local. For each finitely generated subgroup
+\(H\le\G\) and prime \(p\) we find a subgroup \(W\le H\) of
+\(p\)-power index and a character \(W\to\Z\) whose kernel is
+locally free, meaning that all its finitely generated subgroups
+are free. We construct finitely many crossed homomorphisms on \(H\)
+such that on each finitely generated noncyclic subgroup at least
+one is non-inner. On the kernel these maps yield cuts of Cayley graphs.
+Sections~\ref{cycles} and~\ref{sizes} give the lower bounds by
+an independent construction of cycles.
+
+\section{Finite covers and ordered series}\label{ordered}
+
+We need a one-sided version of the argument of Okun and Schreve
+\cite[\S\S5--7]{OS}. We include the proof to specify the finite
+cover and the quotient through which the character factors.
+
+Let \(H\) be a group with a two-sided invariant total order, and
+let \(k\) be a field. For \(L\le H\) let \(D_L\) be the smallest
+division subring containing \(kL\) in the ring of well-ordered series
+on \(H\).
+For a character \(\eta:L\to\Z\) put
+\[
+ \Nov_\eta(L)=\left\{\sum a_g g\ \middle|\
+ \#\{g:a_g\ne0,\ \eta(g)\le c\}<\infty\ \text{for every }c\right\},
+ \qquad a_g\in k.
+\]
+We recall the elementary algebra behind these constructions.
+
+\smallskip
+\noindent\emph{Ordered series.}
+Sums with well-ordered support form a division ring, also with
+coefficients in a division ring and a twisted multiplication coming
+from group representatives in an extension. Indeed products of two
+well-ordered supports are well-ordered with finitely many decompositions
+per element, by taking successive nondecreasing subsequences.
+For inversion reduce to \(1-f\) with support of \(f\) strictly
+above \(1\). In any infinite sequence of words in that support,
+some earlier word embeds in a later one as a subsequence with
+letters weakly increased. Otherwise choose a bad sequence with each
+word as short as possible given its predecessors. Take a subsequence
+with nondecreasing last letters, keep the initial segment before its
+first word and append the shortened subsequence with last letters
+deleted. This is still bad, a contradiction. Proper embeddings
+strictly increase products. Thus \(\sum_{n\ge0}f^n\) has well-ordered
+support and each coefficient is a finite sum. In particular
+\(D_L\) is supported on \(L\).
+
+\smallskip
+\noindent\emph{Changes of coefficients.}
+If \(N\lhd L\), representatives of distinct \(N\)-cosets are left
+independent over \(D_N\) by their supports. The ring of finite sums
+in these representatives with coefficients in \(D_N\) is denoted by
+\(D_N*(L/N)\), with multiplication inherited from \(D_L\).
+For finite index it equals \(D_L\), since right multiplication
+by a nonzero element is an injective endomorphism of a
+finite-dimensional left \(D_N\)-space. For \(L/N\simeq\Z^d\), its right fractions fill \(D_L\).
+Indeed two nonzero elements supported in a box of radius \(a\)
+have a common nonzero right multiple. Solve \(fx=gy\) with \(x,y\)
+supported in a box of radius \(b\). Over \(D_N\) on the right
+there are \(2(2b+1)^d\) unknowns and at most
+\((2b+2a+1)^d\) equations, so take \(b\) large. Common multiples
+give closure of right fractions under sums and products, and
+swapping numerator and denominator gives inverses.
+Consequently \(D_L\) embeds in ordered series over \(D_N\) for
+\emph{any} order on \(L/N\), by expanding fractions. In particular,
+for nonzero \(\eta\) both \(D_L\) and \(\Nov_\eta(L)\) embed over
+\(kL\) in the skew Laurent series division ring over \(D_{\ker\eta}\) in
+the positive \(\eta\)-direction. For \(\eta=0\) the Novikov ring is \(kL\).
+
+Suppose now that \(H=H_0=K_0\) has descending chains of normal
+subgroups with \(K_i\le H_i\), \([H:H_i]<\infty\) and
+\(\bigcap_i K_i=1\). Assume \(A_i=K_i/K_{i+1}\) and \(H_i/K_i\)
+are free abelian of finite rank and \(H_i\) centralizes \(A_i\).
+For \(W=H_m\), let
+\(\rho_W\) denote the matrix of right multiplication on \(D_H\)
+in a left \(D_W\)-basis of coset representatives including \(1\),
+using row vectors. Apply it entrywise to matrices. The assertion
+below is independent of the transversal, as changes of basis are
+monomial matrices over \(kW\).
+
+\begin{lem}\label{orders}
+Given finitely many elements of \(D_H\), there exist \(m\) and
+\(\xi:W=H_m\to\Z\) killing \(K_m\) such that their matrices under
+\(\rho_W\) have entries in \(\Nov_{\xi}(W)\)
+in the corresponding Laurent expansion.
+\end{lem}
+\begin{proof}
+For each \(A_i\) choose an order induced by an embedding into
+\(\mathbb R\). Include all its \(H\)-conjugates,
+a finite list since \(H_i\) centralizes \(A_i\).
+Put \(R_m^m=kK_m\). For \(i<m\) let \(R_m^i\subset D_{K_i}\)
+consist of the elements whose expansions over \(A_i\) in every
+listed order have all coefficients in \(R_m^{i+1}\).
+These are conjugation-invariant subrings by downward induction.
+They contain \(kK_i\), so choices of representatives do not matter,
+and \(R_m^i\subset R_{m+1}^i\).
+
+We claim \(\bigcup_m R_m^0=D_H\). For \(0\ne f\in R_m^0\),
+follow the leading coefficient in every listed order down to
+depth \(m\). This gives a finite set of nonzero elements of \(kK_m\).
+Choose \(n\ge m\) separating the terms of each of their supports
+modulo \(K_n\). Continuing to depth \(n\) now gives only scalar
+multiples of group elements. These are units in \(kK_n\).
+Working back up, geometric inversion at each step uses only the
+coefficients and the inverse of the leading coefficient, together
+with conjugation and group factors. Thus \(f^{-1}\in R_n^0\).
+The union is a division ring containing \(kH\), proving the claim.
+
+Choose a common \(m\) and set \(W_i=W\cap K_i\).
+Restriction to \(W\) preserves the coefficient condition, with
+\(K_i,A_i\) replaced by \(W_i,W_i/W_{i+1}\) and the orders restricted.
+Here are details. Write \(f\in R_m^i\) as \(\sum_j f_j s_j\)
+over distinct \(W_i\)-cosets of \(K_i\), with \(f_j\in D_{W_i}\).
+Choose representatives of \(W_i/W_{i+1}\) inside \(W_i\).
+The expansion of \(f_j\) is supported in \(W_i/W_{i+1}\subset A_i\)
+by the fraction description. At a fixed exponent of \(A_i\),
+remove its representative on the right. Contributions from
+different \(f_js_j\) then belong to distinct \(W_{i+1}\)-cosets
+in \(K_{i+1}\), since \(W_i\cap K_{i+1}=W_{i+1}\).
+Applying the assertion at level \(i+1\) to this coefficient
+therefore gives the required condition on each \(f_j\), up to a
+change of representatives. This downward induction starts with
+\(W_m=K_m\). Apply it also to the left translates of \(f\) by
+the representatives to obtain all entries of \(\rho_W(f)\).
+
+Split the finite filtration of the free abelian group \(W/K_m\)
+with factors \(W_i/W_{i+1}\), and order these factors
+lexicographically, first comparing level zero. Expansion for this
+order is the iterated expansion just used. Indeed a support is
+well-ordered precisely when its first projection and all successive
+fibres are well-ordered, and the expansions agree on finite sums
+and their inverses. Thus for this order the coefficients of all our entries lie in \(kK_m\).
+
+Write the entries as right fractions over \(D_{K_m}*(W/K_m)\).
+Choose an integral character of \(W/K_m\) preserving the strict
+comparisons within the finitely many denominator supports.
+One can weight the successive real characters by sufficiently
+small positive powers of a parameter, then approximate by rational
+coefficients and clear denominators. In the geometric expansion
+of each inverse, all increments now have strictly positive
+character. Only finitely many exponents occur below each bound.
+Since each coefficient lies in \(kK_m\), this proves the assertion
+for \(\xi\). Grouping by height gives the required Laurent expansion,
+since right multiplication by the denominator gives the numerator.
+If \(\xi=0\) each denominator has a single term and the
+expansions are finite.
+\end{proof}
+
+\section{Crossed homomorphisms on subgroups}
+
+\subsection{Separation and finite lifting}
+Fix a prime \(p\) and put \(k=\F_p\). We record why \(\G\)
+is bi-orderable and embeds in the pro-\(p\) completion \(P\) of
+\(F\). Send each free generator \(x\) to \(1+X\) in the integral
+noncommutative series ring, with finite support in each degree.
+Commutators of weights \(i,j\) start in degree \(i+j\) and give
+the Lie bracket there. The leading-term maps therefore give
+\[
+ \mathfrak L_{\Z}(X)\longrightarrow
+ \bigoplus_{n\ge1}\gamma_n F/\gamma_{n+1} F
+ \longrightarrow \Z\la X\ra ,
+\]
+where \(X\) denotes the alphabet. The first map is onto
+by the commutator identities, and the composite is injective.
+
+For the last fact it suffices to use finitely many letters in a
+fixed degree. Over any field, the free Lie algebra embeds in its
+enveloping algebra, the tensor algebra. Recall the basis argument.
+Order a vector space basis of the Lie algebra and replace \(yx\)
+by \(xy+[y,x]\) for \(y>x\). This decreases length or inversion
+number. Disjoint reductions commute and the only overlap \(zyx\)
+with \(z>y>x\) gives the Jacobi identity after the shorter
+reductions. Induction therefore gives unique ordered normal forms.
+The integral free Lie ring is defined by the alternating and Jacobi
+relations and commutes with change of scalars. Each homogeneous
+piece on finitely many letters is finitely generated. Injectivity
+over every \(\F_p\) excludes a torsion summand, since the target
+over \(\Z\) is torsion-free, and injectivity over \(\Q\) finishes
+the argument.
+
+It follows that the series map embeds \(\G\). Ordering by the
+first differing coefficient, by degree and then by a fixed
+well-order on words of that degree, gives a bi-order. Truncation
+in degree, restriction to finitely many letters and reduction
+modulo \(p^e\) give finite \(p\)-group quotients of the group of
+series with constant term one. These separate \(\G\) and factor
+through \(P\), since every finite \(p\)-group is nilpotent.
+
+Let \(H\le\G\) be finitely generated and noncyclic, and let \(S\)
+be its closure in \(P\). For any closed subgroup \(U\le P\), a
+continuous map \(U\to Q\) lifts along every epimorphism
+\(E\to Q\) of finite \(p\)-groups. Indeed choose \(V\lhd P\)
+open with \(U\cap V\) in the kernel and extend to \(UV\) by killing
+\(V\). Write \(F_0,F_1\) for the preimages in \(F\) of \(UV,V\).
+Lift on \(F_0\) using a free basis, obtained by collapsing a
+spanning tree of its coset graph. Intersect the kernel of this
+lift with \(F_1\) and then intersect the finitely many
+\(F\)-conjugates. Each conjugate is normal of \(p\)-power index
+in \(F_1\). The intersection is therefore normal of \(p\)-power
+index in \(F\), so the lift extends to \(UV\) by density.
+Restrict to \(U\).
+
+Put \(\Phi U=\overline{U^p[U,U]}\). For topologically finitely
+generated \(U\), lifts of a basis of \(U/\Phi U\) generate \(U\)
+topologically, since maximal subgroups of finite \(p\)-groups
+have index \(p\). If the basis has size \(s\), the continuous
+abelianization \(U/\overline{[U,U]}\) is \(\Z_p^s\). Indeed the basis gives a
+surjection from \(\Z_p^s\), and the lifting property lifts the
+dual coordinates successively modulo every \(p^n\). The composite
+on \(\Z_p^s\) is invertible modulo \(p\), hence invertible.
+For \(S\) we have \(s\ge2\). Otherwise \(S\) is procyclic.
+Choose a nonzero Magnus coefficient of least positive degree
+on \(H\). It is an additive character \(H\to\Z\) extending to
+\(S\to\Z_p\) by the finite truncations above. A nonzero such
+character on a procyclic pro-\(p\) group is injective, which
+would make \(H\) cyclic.
+
+\subsection{Solving linear equations}
+Put \(S_0=S,\ S_{i+1}=\Phi S_i\), and let
+\[
+ H_i=H\cap S_i,\qquad K_0=H,\qquad
+ K_{i+1}=H\cap\overline{[S_i,S_i]}.
+\]
+The \(S_i\) are open and finitely generated by Schreier rewriting,
+and their intersection is trivial by passage to finite \(p\)-groups.
+These chains satisfy Section~\ref{ordered}. Indeed \(H_i/K_{i+1}\)
+is a finitely generated subgroup of the continuous abelianization
+of \(S_i\), hence free abelian. Both \(K_i/K_{i+1}\) and, for \(i>0\),
+\(H_i/K_i\) are subgroups of such groups.
+
+\begin{lem}\label{linear}
+Let \(A x=b\) be a system of linear equations over \(kH\) with
+coefficients acting on the left and only finitely many unknowns
+in each equation. If the system is solvable over \(kQ\) for
+every continuous finite quotient \(Q\) of \(S\), then it is
+solvable over \(D_H\).
+\end{lem}
+\begin{proof}
+Otherwise there is a finite subsystem and a row \(v\) over \(D_H\)
+with \(vA=0,\ vb=1\). Indeed, in the absence of such a dependence
+the rule sending each row of \(A\) to its entry of \(b\) defines
+a left linear functional on the row span. Extending it to the
+free vector space on the unknowns gives a solution.
+
+Apply Lemma~\ref{orders} to the entries of \(v\). Take the first
+row of the restricted identities
+\[
+ \rho_W(v)\rho_W(A)=0,\qquad \rho_W(v)\rho_W(b)=I,
+ \qquad W=H_m.
+\]
+We may project the Novikov coefficients to \(B=W/K_{m+1}\)
+by summing along fibres, since \(\xi\) kills \(K_{m+1}\).
+The resulting ring \(\Nov_\xi(B)\) is a commutative domain,
+by multiplication of lowest-height terms in \(kB\).
+Write \(A',b'\) for the projections of \(\rho_W(A),\rho_W(b)\)
+over \(kB\). The system \(z A'=0,\ z b'=e_1\) thus has a solution
+over the fraction field of \(\Nov_\xi(B)\), hence over the fraction
+field of \(kB\) by ordinary elimination. Clearing denominators
+gives \(z\) over \(kB\) with \(z A'=0,\ z b'\ne0\).
+
+Now \(B\) embeds in the continuous abelianization of \(S_m\).
+Reduce this abelianization modulo a sufficiently large power of
+\(p\) to separate the finite support of a nonzero entry of \(z b'\).
+The kernel is normal in \(S\), giving a finite quotient \(Q\) of
+\(S\). The representatives of \(W\) in \(H\) still represent
+the cosets of the image of \(W\) in \(Q\), by density. Thus
+\(A',b'\) specialize to the matrices of the original system
+over \(kQ\) in this coset basis. Applying the right multiplication
+representation to a solution \(x\) would give \(A'\rho(x)=b'\)
+after specialization, contradicting \(zA'=0\) and \(zb'\ne0\).
+\end{proof}
+
+\subsection{Detection on smaller subgroups}
+For a group \(L\) acting on a left module \(M\), a crossed
+homomorphism is a map \(d:L\to M\) with
+\(d(gh)=d(g)+g d(h)\). It is inner if \(d(g)=(g-1)c\)
+for some \(c\in M\). In a group ring or a division ring the
+action will always be left multiplication.
+
+\begin{lem}\label{detect}
+For every finitely generated noncyclic \(J\le H\) there is a
+crossed homomorphism \(H\to D_H\) whose restriction to \(J\)
+is not inner.
+\end{lem}
+\begin{proof}
+Write \(T\) for the closure of \(J\) in \(S\). As above,
+\(T/\Phi T\) has dimension at least two. Choose \(u,v\in J\)
+and a continuous map \(T\to k^2\) sending them to the two
+coordinate vectors. Choose \(V\lhd S\) open with \(T\cap V\)
+in the kernel. The map extends to \(S'=TV\) by killing \(V\).
+Put \(H'=H\cap S'\), a finitely generated dense subgroup of \(S'\).
+
+We first construct a crossed homomorphism \(d':H'\to D_{H'}\)
+with \(d'(u)=0,\ d'(v)=1\). These conditions and the crossed
+homomorphism identities form a linear system with one unknown
+per group element. Apply Lemma~\ref{linear} to \(H'\).
+For any finite quotient \(Q\) of \(S'\), lift the map
+\(S'\to k^2\times Q\) through
+\[
+                    (kQ)^2\rtimes Q\longrightarrow k^2\times Q
+\]
+using augmentation on both coordinates. The first component of
+the lift is a crossed homomorphism. Its two row values on \(u,v\)
+form a matrix whose augmentation is the identity. It is invertible
+since the augmentation ideal of \(kQ\) is nilpotent, by induction
+on \(|Q|\) using a central element \(z\) of order \(p\) and
+\((z-1)^p=0\). Multiply on the right by the inverse and take the
+second column. This solves the required system over \(kQ\).
+
+Choose representatives \(s_i\) of the left cosets of \(H'\) in
+\(H\), including \(1\), and write \(g s_i=s_{gi} h_{g,i}\).
+Then
+\[
+                   d(g)=\sum_i s_{gi}\,d'(h_{g,i})
+\]
+is crossed by \(h_{gf,i}=h_{g,fi}h_{f,i}\). On \(H'\), retaining
+only terms supported on \(H'\) recovers \(d'\). This projection
+of ordered series commutes with left multiplication by \(H'\).
+If \(d\) were inner on \(J\), the projection of its defining element would
+satisfy \((u-1)c=0\) and \((v-1)c=1\) in the division ring of
+ordered series on \(H'\), which is impossible.
+\end{proof}
+
+\begin{lem}\label{descend}
+There exist a subgroup \(W\le H\) of \(p\)-power index and a
+character \(\xi:W\to\Z\) such that every finitely generated
+noncyclic \(J\le\ker\xi\) admits a non-inner crossed homomorphism
+\(J\to kJ\).
+\end{lem}
+\begin{proof}
+The crossed homomorphisms \(H\to D_H\) form a finite-dimensional
+right \(D_H\)-space, since values on a finite generating set
+determine them. Apply Lemma~\ref{orders} to the values of a basis
+on those generators. The resulting \(W,\xi\) work simultaneously
+for all \(J\).
+
+Indeed by Lemma~\ref{detect} some basis member \(d\) is non-inner
+on \(J\). Write \(d(g)=\sum_i d_i(g)s_i\) in a left \(D_W\)-basis
+of coset representatives. For \(g\in W\) the \(d_i\) are crossed
+homomorphisms into \(D_W\) and take values in \(\Nov_\xi(W)\).
+For the latter assertion use the first row of \(\rho_W(d(g))\)
+and expand \(d(g)\) by the crossed homomorphism identity.
+
+Restrict to \(J\) and project each \(d_i\) onto each orbit \(Jw\)
+of left multiplication. Each orbit has constant height, so the
+projection takes values in \(kJw\cong kJ\). If all projections
+were inner, their defining elements could be assembled into a single
+\(c_i\in\Nov_\xi(W)\) for each \(i\). Indeed, fix \(1\ne a\in J\).
+Every nonzero such element contributes a nonzero component of
+\(d_i(a)\), since \(a-1\) is injective on \(kJw\). Thus only
+finitely many occur below each height bound.
+In the common Laurent series division ring (in \(D_W\) if
+\(\xi=0\)) we get \(c_i=(a-1)^{-1}d_i(a)\in D_W\).
+Hence \(\sum_i c_i s_i\)
+would make \(d\) inner on \(J\), a contradiction.
+\end{proof}
+
+\section{Cuts and the dimension bound}
+
+We give the case of Stallings' theorem on ends that we need,
+using the minimum cuts of Dunwoody and Kr\"on \cite{Kron}.
+
+\begin{lem}\label{split}
+Let \(J\) be finitely generated, torsion-free and noncyclic.
+If \(J\) admits a non-inner crossed homomorphism \(d:J\to kJ\),
+then \(J\) is a nontrivial free product.
+\end{lem}
+\begin{proof}
+On the Cayley graph with edges \(g,gs\) for a finite generating
+set, put \(f(g)=[1]d(g)\), where brackets extract coefficients.
+Then \(f(gh)-f(g)=[g^{-1}]d(h)\). Only finitely many edges change
+value. If \(f\) were constant off a finite set, subtracting this
+constant would give \(c\in kJ\) with \([g^{-1}]c=f(g)-\mathrm{const}\)
+and \(d(h)=(h-1)c\). Since \(k\) is finite, some level set and
+its complement are infinite.
+
+A cut is an unordered partition into two infinite sides with
+finite edge boundary. We denote a cut by either of its sides. Choose the minimum boundary size \(n\).
+Both sides of every minimum cut are connected. Otherwise an
+infinite component of a disconnected side would have smaller
+boundary, since each component uses a boundary edge.
+Only finitely many minimum cuts separate two fixed vertices.
+Indeed their boundaries are inclusion-minimal edge separators.
+Choose a path between the vertices, delete one edge on it and
+repeat until disconnected or \(n\) edges have been deleted. This
+finite branching search finds every such separator.
+
+Cuts cross if all four intersections of sides are nonempty.
+Each minimum cut crosses only finitely many others of size \(n\).
+Both connected sides of a crossing cut contain endpoints of the
+fixed boundary, so the finiteness just proved applies.
+Choose a minimum cut \(A\) minimizing this crossing number
+\(\mu(A)\). If a translate \(B\) crossed \(A\), we could orient
+the sides so that \(C=A\cap B\) and \(D=A^c\cap B^c\) were
+infinite, since each side is infinite. Counting boundary edges gives
+\[
+           |\partial C|+|\partial D|
+              \le |\partial A|+|\partial B|=2n.
+\]
+Thus both corners give minimum cuts. Any cut crossing \(C\)
+crosses \(A\) or \(B\). Otherwise \(A^c,B^c\) would each be on
+one side of it, necessarily the same side as they meet, making
+crossing \(C\) impossible. The same holds for \(D\), and a cut
+crossing both corners crosses both originals. Finally \(A,B\)
+cross each other and neither corner. Hence
+\(\mu(C)+\mu(D)<2\mu(A)\), a contradiction.
+
+The translates of \(A\) are therefore nested, i.e., no two cross. An
+orientation chooses one side of each translate so that the chosen
+sides meet pairwise. Each vertex of the Cayley graph defines
+an orientation by membership. Any two such orientations differ
+only finitely often. Take all orientations differing finitely
+from one of them, joining two by an edge if they differ on just
+one cut. This graph is connected. To reach a given orientation,
+reverse a minimal chosen side among the finitely many disagreements.
+No other chosen side is properly contained in it, since that side
+would also disagree. Hence the reversal is allowed. Each cut
+labels exactly one edge. It occurs on a path between opposite
+sides, and every other cut has only one side meeting both of
+these sides, by nesting. The edge disconnects the graph, so
+the graph is a tree.
+
+The left action of \(J\) on this tree is transitive on edges.
+Setwise edge stabilizers preserve a finite nonempty set of boundary
+endpoints in the Cayley graph. They are finite, hence trivial by
+torsion-freeness. In particular there are no inversions.
+There is no fixed vertex. Otherwise edge transitivity
+would make the tree a star. Each leaf would be the orientation
+of every vertex on the corresponding outer side of a cut.
+Two such vertices differ by a nonidentity translation fixing
+the leaf and its edge.
+
+Thus the quotient is a segment or a loop. In the first case
+\(J\) is the free product of the endpoint stabilizers, in the
+second it is the free product of a vertex stabilizer and \(\Z\).
+Indeed the stabilizers and, for a loop, one translation between
+endpoints generate by following paths from a fixed edge. A reduced
+word moving along edges cannot backtrack, since the edge stabilizers
+are trivial. This gives the free product normal form. In the
+segment case a trivial factor would give a fixed vertex, and
+in the loop case it would make \(J\) cyclic.
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{A} and torsion-freeness in Theorem~\ref{B}]
+For \(W,\xi\) in Lemma~\ref{descend}, the group \(N=\ker\xi\)
+is locally free. Indeed every finitely generated noncyclic
+\(J\le N\) splits by Lemma~\ref{split}. The factors are finitely
+generated retracts. Each nontrivial factor maps onto \(\Z/p\)
+by residual \(p\), so induction on \(\dim_k H_1(J;k)\) reduces
+to infinite cyclic factors.
+
+Thus \(\hd_{\Z} N\le1\). Every bar cycle with arbitrary coefficients
+uses only finitely many group entries and in degrees above one
+bounds in the free subgroup they generate, by its tree resolution.
+Inducing a flat resolution to \(W\) gives
+\(\fd_{\Z W}\Z[W/N]\le1\). If \(\xi\ne0\), let \(tN\) generate
+\(W/N\). The exact sequence
+\[
+ 0\longrightarrow\Z[W/N]\xrightarrow{t-1}\Z[W/N]
+ \longrightarrow\Z\longrightarrow0
+\]
+gives \(\hd_{\Z} W\le2\). For \(\xi=0\) the bound already holds.
+
+Use \(p=2,3\) to obtain subgroups \(W_2,W_3\) of coprime indices
+in \(H\). Each \(\Z[H/W_p]\) has flat dimension at most two
+by induction of modules. Their direct sum contains \(\Z\) as
+a summand, since a B\'ezout combination of the two orbit sums
+splits the sum of augmentations. Thus \(\hd_{\Z} H\le2\) for
+every finitely generated \(H\le\G\), including the cyclic cases.
+The same bar cycle argument now gives \(\hd_{\Z}\G\le2\).
+The coefficient sequence for multiplication by \(m\) on \(\Z\)
+gives \(C[m]=0\), since \(H_3(\G;\Z/m)=0\).
+\end{proof}
+
+\section{Cycles detected by a tensor product}\label{cycles}
+
+Write \(G=\widehat{F(a,b)}\), \(U=\Z[[u]]\), \(D=\Z[u]\),
+\(T=1+u\), and \(\bar u=T^{-1}-1\). The bar denotes the
+involution of \(U\) given by this substitution. Let
+\(P_0=U\rtimes\Z\), where \(1\in\Z\) acts by \(T\). There is a
+homomorphism \(\pi:G\to P_0\) sending \(a\) to \((1,0)\) and
+\(b\) to \((0,1)\), obtained by reduction modulo successive powers
+of \(u\). Each quotient is nilpotent. Put \(K=\ker\pi\).
+
+In the ordinary tensor product \(U\otimes_D U\) the function
+\[
+           ((x,m),(y,n))\longmapsto x\otimes T^{-m}\bar y
+\]
+is a normalized \(2\)-cocycle with trivial action. Indeed, moving
+\(T^m\) between the two factors gives the cocycle identity, also
+for negative \(m\) since \(T\) acts invertibly. Evaluation on
+cycles after \(\pi\) gives a homomorphism
+\[
+                \theta:H_2(G;\Z)\longrightarrow U\otimes_D U.
+\]
+
+\begin{lem}\label{pairs}
+For \(f,g\in U\) with \(\bar f=f,\ \bar g=g\) there is a class
+\(c(f,g)\in H_2(G;\Z)\) with
+\[
+                   \theta c(f,g)=f\otimes g-g\otimes f.
+\]
+\end{lem}
+\begin{proof}
+Use \([x,y]=xyx^{-1}y^{-1}\) and put
+\(a_0=a,\ a_{i+1}=[b,a_i]\). Thus \(a_i\) maps to \(u^i\)
+in \(U\), and \(A(f)=\prod_{i\ge0}a_i^{f_i}\) lifts
+\(f=\sum f_i u^i\), in order of increasing \(i\).
+
+Lift \(\pi\) to the central extension obtained by replacing
+\(U\) with pairs in \(U\times U\) with law and action
+\[
+ (x,z)(y,w)=(x+y,z+w+x\bar y),\qquad b(x,z)b^{-1}=(Tx,z).
+\]
+Take \(a\) to \((1,0)\) in the pairs and \(b\) to the acting
+generator. This extends to \(G\) because the pairs
+\(u^{n-1}U\times u^{n-2}U\) for \(n\ge2\) give a complete central
+filtration, with the whole group in weight one. Denote the lift
+by \(\widetilde\pi\). We claim
+\[
+          \ker\widetilde\pi\ \subseteq\
+          \{[a,v][b,w]\mid v,w\in K\}.                        \tag{1}
+\]
+
+Filter \(G\) by the kernels of its projections to the nilpotent
+quotients, with weight \(n\) the kernel of projection modulo
+\(\gamma_n\). In the graded Lie ring let \(I\) be the ideal
+spanned by brackets containing \(a\) at least twice.
+Every such bracket lifts to \(K\), since \(U\) is abelian.
+Modulo \([\gr G,I]\), the only brackets of weight \(n\ge2\)
+to consider are
+\[
+                 a_{n-1},\qquad [a_i,a_j]\quad(i+j=n-2),
+\]
+where the same letters denote initial forms. Indeed any bracket
+with three or more occurrences of \(a\) has an outer factor in
+\(I\), and a bracket with one occurrence is, up to sign, an
+iterated bracket with \(b\). Jacobi gives
+\([a_{i+1},a_j]\equiv-[a_i,a_{j+1}]\). For even \(i+j\) all
+terms reduce to a diagonal bracket and vanish. For odd \(i+j\)
+one generator remains. The first coordinate of \(a_{n-1}\) is
+\(u^{n-1}\). The central coordinate of \([a_i,a_j]\) is
+\(u^i\bar u^j-u^j\bar u^i\), with leading term
+\(\pm2u^{n-2}\) in the odd case. Both surviving coefficients
+must therefore vanish for an element in the kernel. In weight
+one the assertion follows from the two exponent coordinates.
+
+Thus each successive error in the kernel has initial form in
+\([\gr G,I]=[a,I]+[b,I]\), the equality following by Jacobi.
+Starting at \(v=w=1\), multiply \(v,w\) by lifts in \(K\) of
+the two correcting terms of weight \(n-1\). This changes
+\([a,v][b,w]\) by exactly the required term in weight \(n\)
+and preserves smaller weights. The error stays in the kernel
+because the image of \(K\) is central. Completeness and closedness
+of \(K\) give (1).
+
+Now \([A(f),A(g)]\in\ker\widetilde\pi\) since
+\(f\bar g-g\bar f=0\). By (1) we have
+\([A(f),A(g)][a,v][b,w]=1\) for some \(v,w\in K\).
+For clarity, if \(r_i=[x_i,y_i]\) and
+\(p_i=r_1\cdots r_i\) with \(p_0=p_l=1\), then
+\[
+ \sum_{i=1}^{l}
+ \bigl([x_i\mid y_i]-[y_i\mid x_i]-[r_i\mid y_i x_i]
+                               +[p_{i-1}\mid r_i]\bigr)
+\]
+is a normalized bar cycle. The boundary of each summand is
+\([p_{i-1}]-[p_i]\). For the three pairs above its image under
+\(\pi\) reduces to \([f\mid g]-[g\mid f]\), giving the formula.
+\end{proof}
+
+\section{Independent classes and extensions}\label{sizes}
+
+Set \(s=u^2/(1+u)\), so \(\bar s=s\).
+There is a family of \(2^{\aleph_0}\) series in \(\Z[[s]]\)
+that is linearly independent over \(k(u)\) in \(k((u))\) for
+\(k=\Q\) and for every \(k=\F_p\) simultaneously. Take
+\[
+                       f_E=\sum_{i\in E}s^i
+\]
+for infinite almost disjoint subsets \(E\) of the powers of two,
+obtained by encoding finite prefixes of infinite binary strings.
+For independence over \(k(s)\), clear denominators. In any finite
+subfamily each \(E\) has arbitrarily large private exponents,
+and bounded translates of distinct large powers of two are
+disjoint. Hence all polynomial coefficients vanish.
+Independence over \(k(u)\) follows from \(u^2=s+su\), since
+\(1,u\) are independent over \(k((s))\) by parity of valuations.
+
+Let \(r\) be the rank of \(F\). We construct classes
+\(c_{\alpha,i}\in C\) indexed by \(\lambda\) choices of \(\alpha\)
+and \(i\ge0\). For each finite nonempty set of indices \(\alpha\)
+and chosen member \(\alpha_0\) we will have a homomorphism
+\(\Theta:C\to U\otimes_D U\) with
+\[
+ \Theta(c_{\alpha,i})=
+ \epsilon_\alpha (-s)^j
+ (f_{\alpha,i}\otimes g_{\alpha,i}-g_{\alpha,i}\otimes f_{\alpha,i})
+                                                     \tag{2}
+\]
+on this set. Here \(j\ge0\) is fixed, \(\epsilon_{\alpha_0}=1\),
+and \(\epsilon_\alpha\in\{0,1\}\). All series occurring with
+nonzero coefficient are distinct members of the family above.
+
+In rank two use distinct pairs for all \((\alpha,i)\) and take
+the classes in Lemma~\ref{pairs}. The map \(\Theta=\theta\)
+works with \(j=0\) and all \(\epsilon_\alpha=1\). Retraction
+onto rank two gives the same conclusion for higher finite rank.
+
+For infinite rank reserve a generator \(b\) and choose different
+letters \(a_v\) for all nonempty finite strings on an alphabet
+of size \(r\). For each infinite string \(\alpha\) substitute
+\[
+ \phi_\alpha:G\longrightarrow\G,\qquad
+ b\longmapsto b,\qquad
+ a\longmapsto\prod_{j\ge1}(\operatorname{ad}_b)^j a_{\alpha|j},
+ \quad\operatorname{ad}_b x=[b,x].
+\]
+The product converges by weights, and substitutions extend by
+passing to nilpotent quotients. Use the images under \(\phi_\alpha\)
+of a single sequence of classes from distinct pairs.
+In any finite family choose a private prefix of \(\alpha_0\)
+of length \(j\). Retract to \(b\) and its prefix letter, renamed
+\(a\), and apply \(\theta\). All other maps factor through a
+cyclic group. The chosen substitution sends \(a\) to \(a_j\),
+so on \(P_0\) it multiplies \(U\) by \(u^j\) and fixes \(b\).
+The cocycle is multiplied by \((u\bar u)^j=(-s)^j\), proving (2).
+Here \(s=u^2T^{-1}\) acts on either tensor factor, since the
+balanced action of \(T\) is invertible.
+
+\begin{proof}[Conclusion of Theorem~\ref{A} and tensor formulas in Theorem~\ref{B}]
+The classes \(c_{\alpha,0}\) are independent rationally and
+modulo every prime. Indeed apply the preceding maps and pass
+to \(k((u))\otimes_{k(u)}k((u))\). Projection onto the first and
+second members of one chosen pair detects its coefficient, since
+\(s\ne0\) and all the series retained are independent.
+This proves \(C\ne0\), completing Theorem~\ref{A}.
+The bar complex gives \(|C|\le|\G|+\aleph_0\le\lambda\),
+so all these dimensions equal \(\lambda\).
+
+For a torsion-free abelian group, lifts of a basis modulo \(p\)
+give a basis modulo \(p^n\) over \(\Z/p^n\). Subtracting the
+first digit and dividing by \(p\) proves spanning inductively,
+and cancellation of \(p\) proves independence in the same way.
+The Chinese remainder theorem gives the formula for \(m\).
+\end{proof}
+
+\begin{proof}[The extension formula in Theorem~\ref{B}]
+The generators \(e_i\mapsto1/(i+1)!\), \(i\ge0\), present \(\Q\)
+with free relation basis \(e_i-(i+2)e_{i+1}\), by eliminating
+any finite initial segment. Hence
+\[
+ \Ext^1_{\Z}(\Q,C)=\operatorname{coker}
+ \left(C^\omega\longrightarrow C^\omega,\quad
+          (a_i)\longmapsto(a_i-(i+2)a_{i+1})\right).
+\]
+It is a rational vector space by functoriality in \(\Q\), of
+cardinality at most \(\lambda^{\aleph_0}=\lambda\).
+
+Suppose a nonzero finite integral combination
+\(b_i=\sum_\alpha m_\alpha c_{\alpha,i}\) of our sequences
+represents zero. Telescoping the displayed equations gives
+\[
+                a_0=\sum_{i<N}(i+1)!\, b_i+(N+1)!\,a_N .
+                                                               \tag{3}
+\]
+Choose \(\alpha_0\) with \(m=m_{\alpha_0}\ne0\) and apply the map
+used in (2). Write the image of \(a_0\) as a sum of \(l\) simple
+tensors. Fix a prime \(p\) and choose
+\[
+ n>\sum_{i=0}^{l}v_p\bigl(m(i+1)!\bigr),\qquad
+ N>l,\quad p^n\mid(N+1)! .
+\]
+Localize \(D\) at the prime ideal \((p)\) and reduce modulo \(p^n\).
+Write \(V=D_{(p)}/p^n\), whose residue field is \(\F_p(u)\).
+In \(U\otimes_D V\) all the finitely many series occurring in
+the first \(N\) pairs of the retained families are part of a basis.
+Indeed their residues are independent by the series construction.
+Extend them to a basis modulo \(p\), lift it in the localization
+of \(U\), and apply the digit argument above. Multiplication by
+\(p\) is injective before reduction.
+
+Project the two tensor factors onto the coordinates of the chosen
+\((f_{\alpha_0,i})_{i=0}^l\) and \((g_{\alpha_0,i})_{i=0}^l\), respectively.
+The left side of (3) gives an \((l+1)\)-square matrix of determinant
+zero, as a sum of \(l\) outer products. The right side gives a
+diagonal matrix with entries \((-s)^j m(i+1)!\), \(0\le i\le l\).
+Its determinant is nonzero by the choice of \(n\), since \(s\)
+is a unit in \(V\). This contradiction proves independence of
+\(\lambda\) classes and finishes Theorem~\ref{B}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BIM} M. Basok, S. O. Ivanov and R. Mikhailov,
+\emph{Homology of the pronilpotent completion and cotorsion groups},
+Israel J. Math. \textbf{261} (2024), 281--312.
+\href{https://doi.org/10.1007/s11856-023-2579-4}{doi:10.1007/s11856-023-2579-4}.
+\bibitem{Kron} B. Kr\"on, \emph{Cutting up graphs revisited --- a short
+proof of Stallings' structure theorem}, \ax{1003.1096}.
+\bibitem{OS} B. Okun and K. Schreve, \emph{Orders and fibering},
+\ax{2403.16102v3}, especially the proof of Theorem 7.1.
+\end{thebibliography}
+\end{document}
